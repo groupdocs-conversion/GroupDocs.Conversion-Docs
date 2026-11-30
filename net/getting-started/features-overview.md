@@ -29,7 +29,7 @@ Luckily GroupDocs.Conversion for .NET is smart enough to [detect source document
 
 There are lots of modifications that are possible during the file conversion process:
 
-- specify a password for [password-protected documents]({{< ref "conversion/net/developer-guide/advanced-usage/loading/load-password-protected-document.md" >}});
+- specify a password for [password-protected documents]({{< ref "conversion/net/developer-guide/advanced-usage/loading/load-password-protected-document.md" >}}), up front or only when a document turns out to need one;
 - show/hide document [comments]({{< ref "conversion/net/developer-guide/advanced-usage/loading/load-options-for-different-document-types/load-wordprocessing-document-with-options.md" >}}) and [annotations]({{< ref "conversion/net/developer-guide/advanced-usage/loading/load-options-for-different-document-types/load-pdf-document-with-options.md" >}});
 - [show/hide markup and track changes]({{< ref "conversion/net/developer-guide/advanced-usage/loading/load-options-for-different-document-types/load-wordprocessing-document-with-options.md" >}}) for Word documents;
 - [show hidden sheets]({{< ref "conversion/net/developer-guide/advanced-usage/loading/load-options-for-different-document-types/load-spreadsheet-document-with-options.md" >}}) when converting Excel files or not;
@@ -42,6 +42,10 @@ You can obtain the [complete list of possible conversions]({{< ref "conversion/n
 ### Fonts replacement
 
 It is a common use case when a source document references some specific fonts that are not present in the environment where you launch your application. GroupDocs.Conversion for .NET provides a solution - you can [substitute missing fonts]({{< ref "conversion/net/developer-guide/advanced-usage/loading/load-options-for-different-document-types/load-wordprocessing-document-with-options#specify-font-substitution" >}}) with fonts of your choice that will preserve your document appearance. You can also [subscribe to the `OnFontSubstituted` event]({{< ref "conversion/net/developer-guide/advanced-usage/conversion-events.md#font-substitution-notifications" >}}) to be notified whenever a font is substituted during conversion.
+
+### Convert documents for language models
+
+You can [convert documents to DocLang]({{< ref "conversion/net/developer-guide/basic-usage/convert/doclang.md" >}}), an XML description of a document made for language models that records what each element is, where it sits on its page and how its pieces connect. PDF, Word-processing, spreadsheet, presentation, email and most other formats convert to DocLang markup (DCLG) or a DocLang archive (DCLX), and DocLang documents convert back to PDF, Word, HTML, images and the other formats a Word document converts to.
 
 ### Watermarking converted document
 

@@ -51,12 +51,17 @@ GroupDocs.Conversion provides six **configuration/result** context types that dr
 | Property | Type | Description |
 |----------|------|-------------|
 | `SourceFileName` | `string` | Name of the source file (read-only) |
-| `SourceFormat` | `FileType` | Format of the source document (read-only) |
-| `SourceStream` | `Stream` | Source document stream (read-only) |
+| `SourceFormat` | `FileType` | Format of the source document: the format the file name gives, or the format the content shows when the name gives no known format or names an XML or HTML document (read-only) |
+| `SourceStream` | `Stream` | Source document stream, at position 0 (read-only). `null` when the delegate is asked again for an archive entry that could not be extracted |
 | `HierarchyLevel` | `int` | Nesting depth of current document in container hierarchy (read-only) * |
 | `ItemIndex` | `int` | Absolute sequential counter across all items (read-only) * |
+| `Attempt` | `int` | The load attempt this call is for: `1` for the first attempt, `2` when the delegate is asked again after the first attempt failed (read-only) |
+| `LoadFailure` | `Exception` | The failure of the previous load attempt, or `null` on the first attempt (read-only) |
+| `FailedLoadOptions` | `LoadOptions` | A copy of the load options the failed attempt used, or `null` on the first attempt. Return it, changed, to load the document again with it (read-only) |
 
 \* `HierarchyLevel` shows nesting depth (0 = root, 1 = embedded in root, etc.). `ItemIndex` is an absolute counter (1, 2, 3...) across all items regardless of hierarchy. For regular documents, these values are always 0 and 1.
+
+Since version 26.11 the delegate is called once per load attempt for every document, after its format is detected. When a load fails because a password is missing or wrong, the format is not supported or the content is damaged, the delegate is called once more with `Attempt` set to `2`, `LoadFailure` and `FailedLoadOptions`. Returning options that differ from the failed ones loads the document again with them; returning `null` or equal options keeps the failure. See [Supply the password only when a document needs it]({{< ref "conversion/net/developer-guide/advanced-usage/loading/load-password-protected-document.md#supply-the-password-only-when-a-document-needs-it" >}}).
 
 ### Example
 

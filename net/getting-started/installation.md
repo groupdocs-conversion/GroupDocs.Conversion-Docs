@@ -15,7 +15,7 @@ This topic describes how to add the **GroupDocs.Conversion** library to your .NE
 
 ## Install GroupDocs.Conversion using NuGet packages
 
-Install the [GroupDocs.Conversion](https://www.nuget.org/packages/GroupDocs.Conversion) package for every supported target framework — .NET Framework 4.6.2 and later, .NET 6, .NET 8 and .NET 10. NuGet selects the matching runtime package for your project's target framework automatically.
+Install the [GroupDocs.Conversion](https://www.nuget.org/packages/GroupDocs.Conversion) package for every supported target framework — .NET Framework 4.6.2 and later, .NET 6, .NET 8 and .NET 10. NuGet selects the matching runtime package for your project's target framework automatically: projects that target .NET Framework 4.8 or 4.8.1 get the .NET Framework 4.8 build, and projects that target .NET Framework 4.6.2 to 4.7.2 get the .NET Framework 4.6.2 build.
 
 {{< alert style="info" >}}
 The separate `GroupDocs.Conversion.NETFramework` package is no longer updated. .NET Framework projects should reference `GroupDocs.Conversion` instead.
@@ -79,5 +79,5 @@ Visit [https://releases.groupdocs.com/conversion/net/](https://releases.groupdoc
 5. Click **OK** to add a reference to the **GroupDocs.Conversion** library to your project.
 
 {{< alert style="warning" >}}
-The downloaded assemblies reference NuGet packages that are not included in the ZIP archive or the MSI installer. Ensure that your project has all the required dependencies installed — they are listed on the runtime package for your target framework: [GroupDocs.Conversion.Net462](https://www.nuget.org/packages/GroupDocs.Conversion.Net462#dependencies-body-tab), [GroupDocs.Conversion.Net60](https://www.nuget.org/packages/GroupDocs.Conversion.Net60#dependencies-body-tab), [GroupDocs.Conversion.Net80](https://www.nuget.org/packages/GroupDocs.Conversion.Net80#dependencies-body-tab), [GroupDocs.Conversion.Net100](https://www.nuget.org/packages/GroupDocs.Conversion.Net100#dependencies-body-tab). Installing the **GroupDocs.Conversion** NuGet package brings them in automatically.
+The downloaded assemblies reference NuGet packages that are not included in the ZIP archive or the MSI installer. Ensure that your project has all the required dependencies installed — they are listed on the runtime package for your target framework: [GroupDocs.Conversion.Net462](https://www.nuget.org/packages/GroupDocs.Conversion.Net462#dependencies-body-tab), [GroupDocs.Conversion.Net48](https://www.nuget.org/packages/GroupDocs.Conversion.Net48#dependencies-body-tab), [GroupDocs.Conversion.Net60](https://www.nuget.org/packages/GroupDocs.Conversion.Net60#dependencies-body-tab), [GroupDocs.Conversion.Net80](https://www.nuget.org/packages/GroupDocs.Conversion.Net80#dependencies-body-tab), [GroupDocs.Conversion.Net100](https://www.nuget.org/packages/GroupDocs.Conversion.Net100#dependencies-body-tab). Installing the **GroupDocs.Conversion** NuGet package brings them in automatically.
 {{< /alert >}}
