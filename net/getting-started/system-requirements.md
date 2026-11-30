@@ -45,8 +45,12 @@ GroupDocs.Conversion for .NET can be used on any operating system where the .NET
 
 GroupDocs.Conversion for .NET supports .NET frameworks as follows:
 
-*   .NET Framework 4.6.2 and later
+*   .NET Framework 4.6.2 and later (a separate .NET Framework 4.8 build is included since version 26.11)
 *   .NET 6.0 and later
+
+{{< alert style="warning" >}}
+Microsoft ends support for .NET Framework 4.6.2 on January 12, 2027. After that date the .NET Framework 4.6.2 build is shipped as deprecated for a few more months and then removed, and .NET Framework 4.8 becomes the minimum supported .NET Framework version. Projects that target .NET Framework 4.6.2 to 4.7.2 keep working with the 4.6.2 build until then; we recommend moving them to .NET Framework 4.8.
+{{< /alert >}}
 
 
 ## Development Environments

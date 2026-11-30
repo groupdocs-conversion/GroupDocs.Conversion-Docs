@@ -108,6 +108,12 @@ GeekdocHidden: true
 | [VSX](/conversion/net/convert/diagram/) | Visio Stencil XML File |<!--Load--> ✅ |<!--Save--> ✅ |
 | [VTX](/conversion/net/convert/diagram/) | Visio Template XML File |<!--Load--> ✅ |<!--Save--> ✅ |
 
+## DocLang
+| From | Description | Load | Save |
+| --- | --- | :---: | :---: |
+| [DCLG](/conversion/net/convert/doclang/) | DocLang Document |<!--Load--> ✅ |<!--Save--> ✅ |
+| [DCLX](/conversion/net/convert/doclang/) | DocLang Archive |<!--Load--> ✅ |<!--Save--> ✅ |
+
 ## eBook
 | From | Description | Load | Save |
 | --- | --- | :---: | :---: |
