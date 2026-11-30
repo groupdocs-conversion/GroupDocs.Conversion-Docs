@@ -46,7 +46,7 @@ Fire **once per produced item** — each converted document, each converted page
 | Handler | Signature | When it fires |
 |---------|-----------|---------------|
 | `OnDocumentConverted` | `Action<ConvertedContext>` | After each document conversion completes successfully |
-| `OnDocumentFailed` | `Action<ConvertedContext, Exception>` | When a document conversion throws. Since version 26.10, also once for each contained document that cannot be loaded — an archive entry, an e-mail attachment, a mailbox item, or a file or OLE object embedded in a PDF, Word, Excel or PowerPoint document whose contents are converted. The context carries the item's name, hierarchy level and item index, with `FileType.Unknown` as its source and converted format. The item is skipped and the rest of the container still converts; earlier versions skipped it without calling the handler |
+| `OnDocumentFailed` | `Action<ConvertedContext, Exception>` | When a document conversion throws. Since version 26.10, also once for each contained document that cannot be loaded — an archive entry, an e-mail attachment, a mailbox item, or a file or OLE object embedded in a PDF, Word, Excel or PowerPoint document whose contents are converted. The context carries the item's name, hierarchy level and item index, with `FileType.Unknown` as its source and converted format. The item is skipped and the rest of the container still converts; earlier versions skipped it without calling the handler. Since version 26.11 it reports the final outcome only: it is not raised for a document that loads when the load options delegate is asked again |
 | `OnPageConverted` | `Action<ConvertedPageContext>` | After each page is converted in page-by-page conversions |
 | `OnPageFailed` | `Action<ConvertedPageContext, Exception>` | When a single page fails during page-by-page conversion |
 | `OnCompressionCompleted` | `Action<Stream>` | After contents have been converted and packaged into a compressed archive (see [Extract and Convert Archive Contents]({{< ref "conversion/net/developer-guide/advanced-usage/converting/conversion-options-by-document-family/convert-contents-of-rar-or-zip-document-to-different-formats-and-compress.md" >}})) |
@@ -273,7 +273,8 @@ Image conversions are out of scope — see the behavior notes below.
 - Fired once per distinct missing font per source document within a single `Convert(...)` call (deduplicated).
 - Raised synchronously on the conversion thread.
 - Not raised for image *source* conversions (raster images carry no fonts). Converting *to* an image still reports substitutions from the source document.
-- For presentation documents, substitution is detected on Windows only.
+- Presentation substitutions are reported on every operating system.
+- Since version 26.11, when the load options set a `DefaultFont` that is not available, so that missing fonts were replaced by the engine's own fallback font instead, one more notification is raised for the source document. Both `OriginalFontName` and `SubstituteFontName` are `null`, and `Reason` names the unavailable default font: `The default font 'Calibri' is not available; missing fonts were replaced by the engine's fallback font.` It is raised for presentations, word-processing documents, spreadsheets, PDF documents, Publisher documents and diagrams, including a word-processing document attached to an email. It is not raised for the body of an email or for OneNote documents. A handler that reads only the font names skips it.
 
 ## Compatibility with the previous API
 

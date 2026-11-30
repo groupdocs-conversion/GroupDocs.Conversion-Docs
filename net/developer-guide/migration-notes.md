@@ -10,6 +10,22 @@ hideChildren: False
 toc: True
 ---
 
+## Migrating to v26.11 (load options delegate)
+
+Version 26.11 changes when the load options delegate `Func<LoadContext, LoadOptions>` is called, so that a document that fails to load can be loaded again with other options, such as a password supplied only when it is needed. Code compiles unchanged, and results are unchanged unless your delegate returns different options when it is asked again:
+
+| Before 26.11 | Since 26.11 | What to do |
+|---|---|---|
+| The delegate was called before format detection and again after it | It is called once per load attempt, after detection, and its first call already sees the detected `LoadContext.SourceFormat` | Nothing, unless your delegate counts its calls or relies on the first call seeing the format from the file name |
+| A document that failed to load was reported and skipped, or failed the conversion | For a missing or wrong password, an unsupported format or damaged content, the delegate is called once more with `Attempt = 2`, `LoadFailure` and `FailedLoadOptions`; options that differ from the failed ones load the document again | Return `null` on the second call to keep the earlier outcome, or use it as shown in [Supply the password only when a document needs it]({{< ref "conversion/net/developer-guide/advanced-usage/loading/load-password-protected-document.md#supply-the-password-only-when-a-document-needs-it" >}}) |
+| The delegate was not called for an archive entry that could not be extracted | It is called once for that entry with `Attempt = 2` and `SourceStream` set to `null` | Check `SourceStream` for `null` before reading it |
+| `ConversionEvents.OnDocumentFailed` was raised when a document failed to load | It is raised once per document, for its final outcome only: never for a document that a second attempt loads | Nothing |
+| An encrypted entry without a password or with a wrong one, or a damaged entry, stopped the conversion of a ZIP, RAR or 7z archive | The entry is reported to `OnDocumentFailed` and skipped, and the rest of the archive converts | Handle the entry in `OnDocumentFailed`, or supply its password on the second call |
+| Two `WebLoadOptions` that differed only in `ConfigureHeaders` or `CredentialsProvider` were equal | They are no longer equal | Nothing, unless you compare load options |
+| The `Depth` of load options returned for a container inside another container (an archive in an archive, an email attached to an email) was ignored | It limits the documents that container holds to its own level plus `Depth`, never deeper than the main document's `Depth`. A returned option's default `Depth` counts too, for example 3 for `CompressionLoadOptions` | Return `null` for contained containers to keep the main document's limit only, or set `Depth` on the options you return |
+
+`Converter.GetDocumentInfo()` asks the delegate again when the main document fails to load, so the information of a protected document is returned when its password is supplied on the second call. `Converter.GetPossibleConversions()` and `Converter.IsDocumentPasswordProtected()` call the delegate once and never ask again.
+
 ## Migrating to v26.10 (external resources)
 
 Version 26.10 tightens how documents load the resources they reference. Code compiles unchanged, but a conversion that relied on the earlier rules can produce different output or fail. With the default `SkipExternalResources = true`:
