@@ -50,7 +50,7 @@ Pick DCLX when pictures have to travel with the markup, and DCLG when the markup
 ## Common Pitfalls
 
 1. Setting `IncludePageImages` while `Format` is `Dclg`. The conversion throws `InvalidConvertOptionsException`; return to DCLX.
-2. Expecting pictures in DCLG. The PDF's DCLG output holds empty `<picture />` elements, so keep DCLX when the pictures matter.
+2. Expecting pictures in DCLG. In the PDF's DCLG output each picture is a `<picture>` element that holds only its page location, with no image data, so keep DCLX when the pictures matter.
 3. Comparing the sizes from an unlicensed run with the ones here. The evaluation notice changes them.
 4. Reading `PagesCount` as a last page. It is a number of pages, and the chunk loop sets it to 1 together with `PageNumber`.
 
@@ -195,7 +195,7 @@ foreach (string inputPath in Directory.GetFiles(inputFolder).OrderBy(path => pat
 }
 ```
 
-**What the sample measured.** The Outlook message came out as its Sent, To and Subject header lines plus the body. The PDF's file holds text, tables, a list that contains a link, `<page_break />` and `<picture />` elements with nothing inside them.
+**What the sample measured.** The Outlook message came out as its Sent, To and Subject header lines plus the body. The PDF's file holds text, tables, a list that contains a link, `<page_break />` and `<picture>` elements that hold only their page location, with no image data.
 
 ## Where Each Pattern Fits
 
