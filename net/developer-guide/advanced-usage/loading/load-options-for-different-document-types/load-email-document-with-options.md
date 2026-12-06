@@ -16,6 +16,7 @@ toc: True
 |**[ConvertOwned ](https://reference.groupdocs.com/conversion/net/groupdocs.conversion.options.load/emailloadoptions/convertowned)** | Controls whether the owned documents in the documents container must be converted |
 |**[ConvertOwner](https://reference.groupdocs.com/conversion/net/groupdocs.conversion.options.load/emailloadoptions/convertowner)** | Controls whether the documents container itself must be converted If this property is true the documents container will be the first converted document |
 |**[Depth](https://reference.groupdocs.com/conversion/net/groupdocs.conversion.options.load/emailloadoptions/depth)** | Controls how many levels in depth to perform the conversion |
+|**[MergeAttachments](https://reference.groupdocs.com/conversion/net/groupdocs.conversion.options.load/emailloadoptions/mergeattachments)** | Whether to convert an EML, EMLX or MSG message and its attachments into a single paginated PDF, with a bookmark for each part. Only PDF is supported as the target format. Default: false. Available since version 26.11. See [Merge an email and its attachments into one PDF](#merge-an-email-and-its-attachments-into-one-pdf). |
 |**[DisplayBccEmailAddress](https://reference.groupdocs.com/conversion/net/groupdocs.conversion.options.load/emailloadoptions/displaybccemailaddress)** | Option to display or hide "Bcc" email address |
 |**[DisplayCcEmailAddress](https://reference.groupdocs.com/conversion/net/groupdocs.conversion.options.load/emailloadoptions/displayccemailaddress)** | Option to display or hide "Cc" email address |
 |**[DisplayEmailAddresses](https://reference.groupdocs.com/conversion/net/groupdocs.conversion.options.load/emailloadoptions/displayemailaddresses)** | Option to display or hide the email addresses next to the names, for example `John Doe <john.doe@sample.com>` or only `John Doe`. Default: true. |
@@ -70,6 +71,51 @@ using (var converter = new Converter(source, (LoadContext loadContext) => loadOp
     converter.Convert((SaveContext saveContext) => new FileStream($"converted-{index++}.{saveContext.TargetFormat.Extension}", FileMode.Create) , options);
 }
 ```
+
+### Merge an email and its attachments into one PDF
+
+Since version 26.11, the `MergeAttachments` option converts an EML, EMLX or MSG message and its attachments into a single paginated PDF instead of one file per item. The option is off by default.
+
+The following code snippet shows how to convert an email and its attachments into one PDF:
+
+```csharp
+using GroupDocs.Conversion;
+using GroupDocs.Conversion.Options.Convert;
+using GroupDocs.Conversion.Options.Load;
+
+using (var converter = new Converter("message.eml",
+    context => context.HierarchyLevel == 0 ? new EmailLoadOptions { MergeAttachments = true } : null))
+{
+    converter.Convert("message.pdf", new PdfConvertOptions());
+}
+```
+
+`HierarchyLevel == 0` applies the email load options to the message itself. Attachments are loaded with their default options.
+
+To get a PDF/A document, for example PDF/A-1b for archiving, set the PDF format:
+
+```csharp
+using (var converter = new Converter("message.eml",
+    context => context.HierarchyLevel == 0 ? new EmailLoadOptions { MergeAttachments = true } : null))
+{
+    var options = new PdfConvertOptions
+    {
+        PdfOptions = new PdfOptions { PdfFormat = PdfFormats.PdfA_1B }
+    };
+    converter.Convert("message.pdf", options);
+}
+```
+
+The merged PDF is built as follows:
+
+- The message body comes first, followed by the attachments in the order they appear in the message.
+- Each part gets a bookmark. Attachment bookmarks are nested under their message.
+- An attached email is merged together with its own attachments.
+- PDF settings such as PDF/A, password, watermark and page selection are applied once to the whole merged PDF.
+- If an attachment can't be converted, it is skipped and the rest is still merged. The failure is reported through [`ConversionEvents.OnDocumentFailed`]({{< ref "conversion/net/developer-guide/advanced-usage/conversion-events.md" >}}).
+- Only PDF is supported as the target format with this option.
+
+To convert each attachment to a separate file instead, see [Converting email attachments](#converting-email-attachments).
 
 ### Localize email fields captions
 

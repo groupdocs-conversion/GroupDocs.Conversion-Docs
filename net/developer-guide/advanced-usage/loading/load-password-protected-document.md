@@ -42,3 +42,38 @@ FluentConverter
     .ConvertTo("converted.pdf")
     .Convert();
 ```
+
+## Supply the password only when a document needs it
+
+Since version 26.11 you do not need to know beforehand which document is protected. The load options delegate is called once for each load attempt. When a document fails to load because it needs a password, or the password was wrong, the delegate is called once more for that document:
+
+* [LoadContext.Attempt](https://reference.groupdocs.com/conversion/net/groupdocs.conversion/loadcontext/attempt/) is `2`;
+* [LoadContext.LoadFailure](https://reference.groupdocs.com/conversion/net/groupdocs.conversion/loadcontext/loadfailure/) holds the failure, for example `PasswordRequiredException` or `IncorrectPasswordException`;
+* [LoadContext.FailedLoadOptions](https://reference.groupdocs.com/conversion/net/groupdocs.conversion/loadcontext/failedloadoptions/) holds a copy of the load options that failed.
+
+When the failed options implement [IPasswordLoadOptions](https://reference.groupdocs.com/conversion/net/groupdocs.conversion.options.load/ipasswordloadoptions/), set the password on them and return them: the document is loaded again with that password. Return `null` to keep the failure. `CompressionLoadOptions`, `NoteLoadOptions`, `PdfLoadOptions`, `PresentationLoadOptions`, `SpreadsheetLoadOptions` and `WordProcessingLoadOptions` implement the interface.
+
+```csharp
+Func<LoadContext, LoadOptions> getLoadOptions = loadContext =>
+{
+    IPasswordLoadOptions failedOptions = loadContext.FailedLoadOptions as IPasswordLoadOptions;
+    if (loadContext.Attempt < 2 || failedOptions == null)
+    {
+        return null;
+    }
+
+    failedOptions.Password = AskForPassword(loadContext.SourceFileName);
+    return (LoadOptions)failedOptions;
+};
+using (Converter converter = new Converter("sample_with_password.docx", getLoadOptions))
+{
+    PdfConvertOptions options = new PdfConvertOptions();
+    converter.Convert("converted.pdf", options);
+}
+```
+
+`AskForPassword` stands for your own code, for example a prompt that asks the user for the password of that file.
+
+The same delegate is called for every document inside an email, a mailbox or an archive, so a protected attachment or a protected file inside a ZIP, RAR or 7z archive can be opened the same way. For an archive entry that could not be extracted, `FailedLoadOptions` holds a copy of the archive's `CompressionLoadOptions`, and the password you return applies to that entry only.
+
+Each document is asked again at most once. If the second attempt also fails, or the delegate returns `null` or the same options, the document gets the same outcome as without the second attempt: a contained document is reported to `ConversionEvents.OnDocumentFailed` and skipped or passed through as before, and a failing main document fails the conversion.

@@ -49,4 +49,18 @@ using (var converter = new GroupDocs.Conversion.Converter("sample.msg"))
 }
 ```
 
-Put it simply - you just load an MSG file into the `Converter` class, select the desired output format and **GroupDocs.Conversion** does all the rest. 
+Put it simply - you just load an MSG file into the `Converter` class, select the desired output format and **GroupDocs.Conversion** does all the rest.
+
+### Convert an email and its attachments into one PDF
+
+Since version 26.11, you can convert an EML, EMLX or MSG message together with its attachments into a single PDF, with a bookmark for each part:
+
+```csharp
+using (var converter = new Converter("message.eml",
+    context => context.HierarchyLevel == 0 ? new EmailLoadOptions { MergeAttachments = true } : null))
+{
+    converter.Convert("message.pdf", new PdfConvertOptions());
+}
+```
+
+For details, see [Merge an email and its attachments into one PDF]({{< ref "conversion/net/developer-guide/advanced-usage/loading/load-options-for-different-document-types/load-email-document-with-options.md#merge-an-email-and-its-attachments-into-one-pdf" >}}). 
