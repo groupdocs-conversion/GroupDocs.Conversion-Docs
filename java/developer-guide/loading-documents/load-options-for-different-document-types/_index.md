@@ -39,6 +39,13 @@ By leveraging load options, you can optimize the conversion process and ensure p
 
 Each document type may have specific load options that cater to its unique requirements.
 
+## Format-specific load options
+
+- [Database documents](/conversion/java/load-database-document-with-options/)
+- [Diagrams](/conversion/java/load-diagram-document-with-options/)
+- [eBooks](/conversion/java/load-ebook-document-with-options/)
+- [Images](/conversion/java/load-image-document-with-options/)
+
 ## Key Features of Load Options
 
 ### Password Protection

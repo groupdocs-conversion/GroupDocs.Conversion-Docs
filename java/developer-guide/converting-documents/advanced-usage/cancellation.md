@@ -9,13 +9,7 @@ keywords: Cancel conversion, conversion timeout, CancellationToken, Cancellation
 productName: GroupDocs.Conversion for Java
 hideChildren: False
 toc: True
-draft: true
 ---
-
-<!-- Publication gate: the local 26.10 source exposes CancellationToken and
-CancellationTokenSource, but the installed Maven 26.10 JAR does not expose
-these public class names. Compile and run these examples against the release
-artifact after correcting API obfuscation before removing draft: true. -->
 
 GroupDocs.Conversion for Java provides a cancellation signal that you can pass to a conversion. Use it to request cancellation from another thread or after a timeout.
 
@@ -43,7 +37,7 @@ public class ConvertWithTimeout {
         ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
         ScheduledFuture<?> timeout = scheduler.schedule(cancellation::cancel, 60, TimeUnit.SECONDS);
 
-        try (Converter converter = new Converter("sample.dwg")) {
+        try (Converter converter = new Converter("sample.docx")) {
             converter.convert("converted.pdf", new PdfConvertOptions(), cancellation.getToken());
         } catch (CancellationException e) {
             System.out.println("Conversion was cancelled or timed out.");
@@ -59,7 +53,7 @@ The timeout requests cancellation after 60 seconds; it is not a hard deadline fo
 
 ## Request cancellation manually
 
-Keep the token source accessible to the code handling a user action. The following example simulates that action by requesting cancellation after ten seconds while conversion runs on another thread.
+Keep the token source accessible to the code handling a user action. The following example simulates that action by requesting cancellation after ten seconds. Supply a document that takes longer to convert if you want to observe cancellation before the conversion finishes.
 
 ```java
 import com.groupdocs.conversion.CancellationTokenSource;
@@ -76,7 +70,7 @@ public class CancelConversionManually {
         ExecutorService worker = Executors.newSingleThreadExecutor();
         try {
             Future<?> conversion = worker.submit(() -> {
-                try (Converter converter = new Converter("large-document.dwg")) {
+                try (Converter converter = new Converter("sample.docx")) {
                     converter.convert("converted.pdf", new PdfConvertOptions(), cancellation.getToken());
                 } catch (CancellationException e) {
                     System.out.println("Conversion was cancelled by the user.");
@@ -116,7 +110,7 @@ public class CancelFluentConversion {
         ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
         ScheduledFuture<?> timeout = scheduler.schedule(cancellation::cancel, 60, TimeUnit.SECONDS);
         try {
-            FluentConverter.load("sample.dwg")
+            FluentConverter.load("sample.docx")
                     .convertTo("converted.pdf")
                     .withOptions(new PdfConvertOptions())
                     .convert(cancellation.getToken());
