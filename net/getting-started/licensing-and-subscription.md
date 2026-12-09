@@ -4,7 +4,7 @@ url: conversion/net/licensing-and-subscription
 title: Licensing
 weight: 6
 description: free conversion API version is available to evaluate the API which will be similar to licensed version but with few limitations, including a limit of 10 conversions per process.
-keywords: free conversion, license, conversion, API, evaluation limit, conversions per process, EvaluationLimitReachedException
+keywords: free conversion, license, conversion, API, evaluation limit, conversions per process, EvaluationLimitReachedException, trial page limit, evaluation watermark
 productName: GroupDocs.Conversion for .NET
 hideChildren: False
 toc: True
@@ -24,12 +24,93 @@ You can try GroupDocs.Conversion without buying a license.
 
 The evaluation version is the same as the purchased one – the evaluation version simply becomes licensed when you set the license. You can set the license in a number of ways that are described in the next sections of this article.
 
-The evaluation version comes with the limitations:
+GroupDocs.Conversion runs in evaluation mode until a valid license is applied: when no license is set, or when the license is invalid or expired. A [metered license](#set-metered-license) counts as a valid license.
 
-* Only the first 3 pages are processed.
-* Documents with more than 3 pages are not supported.
-* Trial badges are placed in the document on the top of each page.
+In evaluation mode, every conversion works, with these limitations:
+
+* At most 3 pages are converted from each document, and you choose which ones — see [Page limit](#page-limit).
+* The converted document carries an evaluation mark — see [Evaluation mark](#evaluation-mark).
+* For some formats, the trial output is shorter than 3 pages — see [Formats with shorter trial output](#formats-with-shorter-trial-output).
 * At most 10 conversions are allowed per process — see [Conversion limit per process](#conversion-limit-per-process).
+
+{{< alert style="info" >}}
+To check the full output for your own documents, with every page and no evaluation mark, request a free 30-day [temporary license](https://purchase.groupdocs.com/temporary-license).
+{{< /alert >}}
+
+### Page limit
+
+A trial conversion gives up to 3 pages of each document. The page selection options work the same as with a license, so you can convert any 3 pages of a document, not only the first ones. The following examples show what a trial conversion gives for each way of selecting pages.
+
+#### Select a range of pages
+
+When you set a range with [PageNumber](https://reference.groupdocs.com/conversion/net/groupdocs.conversion.options.convert/commonconvertoptions-1/pagenumber/) and [PagesCount](https://reference.groupdocs.com/conversion/net/groupdocs.conversion.options.convert/commonconvertoptions-1/pagescount/), you get the first 3 pages of the range. The following example asks for pages 5 to 14 and gives pages 5, 6 and 7:
+
+```csharp
+using (Converter converter = new Converter("sample.pdf"))
+{
+    PdfConvertOptions options = new PdfConvertOptions
+    {
+        PageNumber = 5,
+        PagesCount = 10
+    };
+    converter.Convert("converted.pdf", options);
+}
+```
+
+#### Select a list of pages
+
+When you list pages with [Pages](https://reference.groupdocs.com/conversion/net/groupdocs.conversion.options.convert/commonconvertoptions-1/pages/), you get the first 3 pages of the list. The following example asks for pages 7, 2, 9 and 4 and gives pages 7, 2 and 9:
+
+```csharp
+using (Converter converter = new Converter("sample.pdf"))
+{
+    PdfConvertOptions options = new PdfConvertOptions
+    {
+        Pages = new List<int> { 7, 2, 9, 4 }
+    };
+    converter.Convert("converted.pdf", options);
+}
+```
+
+#### Convert without a selection
+
+When you don't select pages, you get the first 3 pages of the document:
+
+```csharp
+using (Converter converter = new Converter("sample.pdf"))
+{
+    PdfConvertOptions options = new PdfConvertOptions();
+    converter.Convert("converted.pdf", options);
+}
+```
+
+#### Good to know
+
+* **Page order.** When the pages are saved as one document, they are in the same order as in the source. For example, `Pages = new List<int> { 3, 1 }` gives a document with page 1, then page 3. When you [convert page by page]({{< ref "conversion/net/developer-guide/basic-usage/context-objects-complete-guide.md" >}}), each page is passed to you in the order you listed it.
+* **Pages that don't exist.** A request for a page that the document does not have fails with `InvalidConvertOptionsException`: "Page N was requested but the document has M pages." This works the same with a license. In evaluation mode, only the 3 pages that are converted are checked, so `Pages = new List<int> { 1, 2, 3, 99 }` gives pages 1, 2 and 3.
+* **Each document separately.** The limit applies to every converted document on its own. An email and each of its attachments are separate documents, so you get up to 3 pages of the message and up to 3 pages of each attachment. The same goes for the files in an archive and the messages in a mailbox.
+* **What counts as a page.** A page is a slide for presentations, a frame for multi-frame images such as TIFF, and a layout for CAD drawings. For spreadsheets, it is a printed page when you convert to PDF or a Word format, and a sheet when you convert to a spreadsheet or an image format. Page selection in a spreadsheet counts sheets.
+
+For more about page selection, see [Convert specific pages]({{< ref "conversion/net/developer-guide/advanced-usage/converting/common-conversion-options/convert-specific-pages.md" >}}) and [Convert N consecutive pages]({{< ref "conversion/net/developer-guide/advanced-usage/converting/common-conversion-options/convert-n-consecutive-pages.md" >}}).
+
+### Evaluation mark
+
+The pages of a trial conversion carry an evaluation mark, such as a "Created with evaluation version of GroupDocs.Conversion" line, a text banner or an image stamp. Its look depends on the format. An email gets a notice in its body, and a spreadsheet converted to XLSX gets an extra "Evaluation Warning" sheet.
+
+A license removes the evaluation mark. To check a document without it, use a [temporary license](https://purchase.groupdocs.com/temporary-license).
+
+### Formats with shorter trial output
+
+For some formats, a trial conversion gives less than 3 pages:
+
+* **Word processing documents and Markdown.** In evaluation mode, part of the document's content is left out, and a line saying that the document was truncated is added. A trial conversion can therefore give fewer pages, and pages further in the document may not be available to select.
+* **Project management documents**, such as MPP, give up to 2 pages. A request for a later page fails.
+* **Web pages**, such as HTML, converted to a Word format give 1 page.
+* **PSD images and 3D models** give 1 page.
+* **GIS documents** give 1 page with the map. A request for page 2 or later fails.
+* **Archives.** A converted archive holds up to 10 files.
+
+These limits apply only in evaluation mode. With a license, the whole document is converted.
 
 ### Conversion limit per process
 
