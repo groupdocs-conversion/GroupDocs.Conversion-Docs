@@ -92,5 +92,6 @@ Simple Markdown-extraction servers cover plain text well. Choose this server whe
 
 * [Quick start]({{< ref "conversion/mcp/getting-started/_index.md" >}}) · [Use cases]({{< ref "conversion/mcp/use-cases/_index.md" >}}) · [Troubleshooting & FAQ]({{< ref "conversion/mcp/troubleshooting-faq.md" >}})
 * GitHub: [server source](https://github.com/groupdocs-conversion/GroupDocs.Conversion.Mcp) · [installer](https://github.com/groupdocs/GroupDocs.Mcp.Installer) · [integration tests](https://github.com/groupdocs-conversion/GroupDocs.Conversion.Mcp.Tests)
-* [NuGet package](https://www.nuget.org/packages/GroupDocs.Conversion.Mcp) · [Docker image](https://github.com/orgs/groupdocs-conversion/packages/container/package/conversion-net-mcp) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.groupdocs-conversion/groupdocs-conversion-mcp)
+* [Product page](https://products.groupdocs.com/conversion/mcp/) · [NuGet package](https://www.nuget.org/packages/GroupDocs.Conversion.Mcp) · [Docker image](https://github.com/orgs/groupdocs-conversion/packages/container/package/conversion-net-mcp) · [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.groupdocs-conversion/groupdocs-conversion-mcp)
+* [Other GroupDocs MCP servers](https://docs.groupdocs.com/total/mcp/servers/) — every server with its version, install command and links
 * Questions: [Conversion forum](https://forum.groupdocs.com/c/conversion/11)

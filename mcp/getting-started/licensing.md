@@ -112,8 +112,8 @@ Ask your agent *"what is the license status of the conversion server?"*. The [`g
   "licensed": true,
   "source": "metered-keys",
   "consumption": { "quantity": 1234.5678, "credit": 9642.0 },
-  "server": { "name": "GroupDocs.Conversion.Mcp", "version": "26.9.0" },
-  "engine": { "name": "GroupDocs.Conversion", "version": "26.6.0.0" }
+  "server": { "name": "GroupDocs.Conversion.Mcp", "version": "26.12.1" },
+  "engine": { "name": "GroupDocs.Conversion", "version": "26.11.0.0" }
 }
 ```
 
