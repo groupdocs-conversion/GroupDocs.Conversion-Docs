@@ -54,10 +54,10 @@ docker run --rm -i \
   -v /srv/documents:/data \
   -v /srv/licenses:/license:ro \
   -e GROUPDOCS_LICENSE_PATH=/license/GroupDocs.Conversion.lic \
-  ghcr.io/groupdocs-conversion/conversion-net-mcp:26.9.0
+  ghcr.io/groupdocs-conversion/conversion-net-mcp:26.12.1
 ```
 
-* Pin the immutable version tag (`:26.9.0`) — never `:latest` — for change control.
+* Pin the immutable version tag (`:26.12.1`) — never `:latest` — for change control.
 * Mount the license read-only; like the documents, the license file never leaves the host.
 * For fleets, the [installer]({{< ref "conversion/net/mcp/configuration.md" >}}) emits a `docker-compose.yml` (`-EmitCompose`) with the same volume and license mapping.
 

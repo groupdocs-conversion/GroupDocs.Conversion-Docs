@@ -7,7 +7,7 @@ description: "The get_license_status MCP tool reports how the server is licensed
 keywords: get_license_status MCP, MCP licensing status tool, metered consumption MCP, check MCP server license
 productName: GroupDocs.Conversion MCP Server
 generated: true
-serverVersion: 26.9.0
+serverVersion: 26.12.1
 toc: True
 ---
 
@@ -44,8 +44,8 @@ Evaluation mode — nothing configured:
 {
   "mode": "evaluation",
   "licensed": false,
-  "server": { "name": "GroupDocs.Conversion.Mcp", "version": "26.9.0" },
-  "engine": { "name": "GroupDocs.Conversion", "version": "26.6.0.0" },
+  "server": { "name": "GroupDocs.Conversion.Mcp", "version": "26.12.1" },
+  "engine": { "name": "GroupDocs.Conversion", "version": "26.11.0.0" },
   "note": "No license configured — output may carry evaluation limitations. ..."
 }
 ```
@@ -60,8 +60,8 @@ Metered mode — both keys accepted:
   "licensed": true,
   "source": "metered-keys",
   "consumption": { "quantity": 1234.5678, "credit": 9642.0 },
-  "server": { "name": "GroupDocs.Conversion.Mcp", "version": "26.9.0" },
-  "engine": { "name": "GroupDocs.Conversion", "version": "26.6.0.0" }
+  "server": { "name": "GroupDocs.Conversion.Mcp", "version": "26.12.1" },
+  "engine": { "name": "GroupDocs.Conversion", "version": "26.11.0.0" }
 }
 ```
 
