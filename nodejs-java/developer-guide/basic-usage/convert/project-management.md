@@ -32,7 +32,7 @@ Common Project Management file extensions and their associated file formats incl
 
 ## Supported project management file conversions
 
-{{< include file="/conversion/java/_includes/supported-conversions/project-management.md" type="page" >}}
+{{< include file="/conversion/nodejs-java/_includes/supported-conversions/project-management.md" type="page" >}}
 
 ## Convert from project management formats
 
@@ -40,10 +40,12 @@ With [GroupDocs.Conversion](https://products.groupdocs.com/conversion/nodejs-jav
 For example, the MPP to PDF conversion code snippet looks like this:
 
 ```js
+import { Converter, PdfConvertOptions } from '@groupdocs/groupdocs.conversion';
+
 // Load the source MPP file
-const converter = new groupdocs.conversion.Converter("sample-project.mpp");
+const converter = new Converter("sample-project.mpp");
 // Set the convert options for PDF format
-const options = new groupdocs.conversion.PdfConvertOptions();
+const options = new PdfConvertOptions();
 // Convert to PDF format
 converter.convert("converted.pdf", options);
 ```

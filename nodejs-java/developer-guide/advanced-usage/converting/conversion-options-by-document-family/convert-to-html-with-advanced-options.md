@@ -11,19 +11,23 @@ hideChildren: False
 **[GroupDocs.Conversion](#)** provides [MarkupConvertOptions](#) to give you control over conversion result. The following options could be set:
 *   [setFixedLayout](#) controls the HTML generation. If it's set to *true*, fixed layout will be used e.g. absolutely positioned HTML element.
 *   [setZoom](#) specifies the zoom level in percentage. The default value is 100.
-*   [setUsePdf](#). Sometimes, for better rendering and elements positioning the source document should be converted to PDF first. If this property is set to *true*, the input firstly is converted to PDF and after that to desired format.   
+*   [setUsePdf](#). Sometimes, for better rendering and elements positioning the source document should be converted to PDF first. If this property is set to *true*, the input firstly is converted to PDF and after that to desired format.
+*   [setEmbedFontResources](#) embeds fonts when converting to HTML and other web formats.
 
 The following code snippet shows how to convert to HTML with advanced options:
 
 ```js
-const loadOptions = new groupdocs.conversion.WordProcessingLoadOptions()
+import { Converter, MarkupConvertOptions, WordProcessingLoadOptions } from '@groupdocs/groupdocs.conversion';
+
+const loadOptions = new WordProcessingLoadOptions()
 loadOptions.setPassword("12345");
 
-const converter = new groupdocs.conversion.Converter('sample.docx', loadOptions)
-const convertOptions = new groupdocs.conversion.MarkupConvertOptions();
+const converter = new Converter('sample.docx', loadOptions)
+const convertOptions = new MarkupConvertOptions();
 convertOptions.setPageNumber(2);
 convertOptions.setFixedLayout(true);
 convertOptions.setPagesCount(1);
+convertOptions.setEmbedFontResources(true);
 
 converter.convert("converted.html", convertOptions);
 ```

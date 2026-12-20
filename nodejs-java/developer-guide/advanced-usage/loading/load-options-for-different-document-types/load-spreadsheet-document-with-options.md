@@ -3,9 +3,9 @@ id: load-spreadsheet-document-with-options
 url: conversion/nodejs-java/load-spreadsheet-document-with-options
 title: Load Spreadsheet document with options
 weight: 7
-description: "Learn this article and check how to load and convert Microsoft Excel and Open Document spreadsheets with advanced options using GroupDocs.Conversion for Java API."
+description: "Learn this article and check how to load and convert Microsoft Excel and Open Document spreadsheets with advanced options using GroupDocs.Conversion for Node.js via Java API."
 keywords: Load and convert document, Load and convert Microsoft Excel workbook, Load and convert XLSX document, Load and convert XLS spreadsheet
-productName: GroupDocs.Conversion for Java
+productName: GroupDocs.Conversion for Node.js via Java
 hideChildren: False
 ---
 GroupDocs.Conversion provides [SpreadsheetLoadOptions](#) to give you control over how the source spreadsheet document will be processed. The following options could be set:
@@ -20,20 +20,25 @@ GroupDocs.Conversion provides [SpreadsheetLoadOptions](#) to give you control o
 *   **[setSkipEmptyRowsAndColumns](#)** specifies that empty rows and columns must be ignored.
 *   **[setPassword](#)** specifies a password to unlock the protected document.
 *   **[setHideComments](#)** specifies that comments from the source spreadsheet must be hidden during conversion.
+*   **[setRowsPerPage](#)** and **[setColumnsPerPage](#)** control how many rows and columns are placed on each output page.
+*   **[setConvertOwner](#)**, **[setConvertOwned](#)** and **[setDepth](#)** convert the owner workbook together with embedded documents.
+*   **[setClearBuiltInDocumentProperties](#)** and **[setClearCustomDocumentProperties](#)** clear document metadata during conversion.
 
 ### Hide comments
 
 The following code snippet shows how to convert a spreadsheet and hide comments:
 
 ```js
-const loadOptions = new groupdocs.conversion.SpreadsheetLoadOptions();
+import { Converter, PdfConvertOptions, SpreadsheetLoadOptions } from '@groupdocs/groupdocs.conversion';
+
+const loadOptions = new SpreadsheetLoadOptions();
 loadOptions.setHideComments(true);
 loadOptions.setOnePagePerSheet(true);
 
 const outputPath = "ConvertSpreadsheetAndHideComments.pdf";
 
-const converter = new groupdocs.conversion.Converter("sample.xlsx", loadOptions);
-const convertOptions = new groupdocs.conversion.PdfConvertOptions();
+const converter = new Converter("sample.xlsx", loadOptions);
+const convertOptions = new PdfConvertOptions();
 
 console.log(`Spreadsheet document converted successfully to ${outputPath} (hide comments)`);
 converter.convert(outputPath, convertOptions);
@@ -44,14 +49,16 @@ converter.convert(outputPath, convertOptions);
 The following code snippet shows how to convert a spreadsheet and show grid lines:
 
 ```js
-const loadOptions = new groupdocs.conversion.SpreadsheetLoadOptions();
+import { Converter, PdfConvertOptions, SpreadsheetLoadOptions } from '@groupdocs/groupdocs.conversion';
+
+const loadOptions = new SpreadsheetLoadOptions();
 loadOptions.setShowGridLines(true);
 loadOptions.setOnePagePerSheet(true);
 
 const outputPath = "ConvertSpreadsheetByShowingGridLines.pdf";
 
-const converter = new groupdocs.conversion.Converter("sample.xlsx", loadOptions);
-const convertOptions = new groupdocs.conversion.PdfConvertOptions();
+const converter = new Converter("sample.xlsx", loadOptions);
+const convertOptions = new PdfConvertOptions();
 
 console.log(`Spreadsheet document converted successfully to ${outputPath} (show grid lines)`);
 converter.convert(outputPath, convertOptions);
@@ -62,14 +69,16 @@ converter.convert(outputPath, convertOptions);
 The following code snippet shows how to convert a spreadsheet and skip empty rows and columns:
 
 ```js
-const loadOptions = new groupdocs.conversion.SpreadsheetLoadOptions();
+import { Converter, PdfConvertOptions, SpreadsheetLoadOptions } from '@groupdocs/groupdocs.conversion';
+
+const loadOptions = new SpreadsheetLoadOptions();
 loadOptions.setSkipEmptyRowsAndColumns(true);
 loadOptions.setOnePagePerSheet(true);
 
 const outputPath = "ConvertSpreadsheetBySkippingEmptyRowsAndColumns.pdf";
 
-const converter = new groupdocs.conversion.Converter("sample.xlsx", loadOptions);
-const convertOptions = new groupdocs.conversion.PdfConvertOptions();
+const converter = new Converter("sample.xlsx", loadOptions);
+const convertOptions = new PdfConvertOptions();
 
 console.log(`Spreadsheet document converted successfully to ${outputPath} (skip empty rows & columns)`);
 converter.convert(outputPath, convertOptions);
@@ -80,21 +89,22 @@ converter.convert(outputPath, convertOptions);
 The following code snippet shows how to convert a spreadsheet and specify font substitution for missing fonts:
 
 ```js
-const java = require('java');
+import java from 'java';
+import { Converter, FontSubstitute, PdfConvertOptions, SpreadsheetLoadOptions } from '@groupdocs/groupdocs.conversion';
 
 const outputPath = "ConvertSpreadsheetBySpecifyingFontsubstitution.pdf";
 
 const fontSubstitutes = java.newInstanceSync("java.util.ArrayList");
-fontSubstitutes.add(groupdocs.conversion.FontSubstitute.create("Tahoma", "Arial"));
-fontSubstitutes.add(groupdocs.conversion.FontSubstitute.create("Times New Roman", "Arial"));
+fontSubstitutes.add(FontSubstitute.create("Tahoma", "Arial"));
+fontSubstitutes.add(FontSubstitute.create("Times New Roman", "Arial"));
 
-const loadOptions = new groupdocs.conversion.SpreadsheetLoadOptions();
+const loadOptions = new SpreadsheetLoadOptions();
 loadOptions.setDefaultFont("Helvetica.ttf");
 loadOptions.setOnePagePerSheet(true);
 loadOptions.setFontSubstitutes(fontSubstitutes);
 
-const converter = new groupdocs.conversion.Converter("sample.xlsx", loadOptions);
-const convertOptions = new groupdocs.conversion.PdfConvertOptions();
+const converter = new Converter("sample.xlsx", loadOptions);
+const convertOptions = new PdfConvertOptions();
 
 console.log(`Spreadsheet document converted successfully to ${outputPath} (by specifying font subs)`);
 converter.convert(outputPath, convertOptions);
@@ -105,14 +115,16 @@ converter.convert(outputPath, convertOptions);
 The following code snippet shows how to convert a spreadsheet and specify the exact range of rows and columns to be converted:
 
 ```js
-const loadOptions = new groupdocs.conversion.SpreadsheetLoadOptions();
+import { Converter, PdfConvertOptions, SpreadsheetLoadOptions } from '@groupdocs/groupdocs.conversion';
+
+const loadOptions = new SpreadsheetLoadOptions();
 loadOptions.setConvertRange('10:30');
 loadOptions.setOnePagePerSheet(true);
 
 const outputPath = "ConvertSpreadsheetBySpecifyingRange.pdf";
 
-const converter = new groupdocs.conversion.Converter("sample.xlsx", loadOptions);
-const convertOptions = new groupdocs.conversion.PdfConvertOptions();
+const converter = new Converter("sample.xlsx", loadOptions);
+const convertOptions = new PdfConvertOptions();
 
 console.log(`Spreadsheet document converted successfully to ${outputPath} (by specifying range)`);
 converter.convert(outputPath, convertOptions);
@@ -123,15 +135,32 @@ converter.convert(outputPath, convertOptions);
 The following code snippet shows how to convert a spreadsheet including the hidden sheets:
 
 ```js
-const loadOptions = new groupdocs.conversion.SpreadsheetLoadOptions();
+import { Converter, PdfConvertOptions, SpreadsheetLoadOptions } from '@groupdocs/groupdocs.conversion';
+
+const loadOptions = new SpreadsheetLoadOptions();
 loadOptions.setShowHiddenSheets(true);
 loadOptions.setOnePagePerSheet(true);
 
 const outputPath = "ConvertSpreadsheetWithHiddenSheetsIncluded.pdf";
 
-const converter = new groupdocs.conversion.Converter("sample.xlsx", loadOptions);
-const convertOptions = new groupdocs.conversion.PdfConvertOptions();
+const converter = new Converter("sample.xlsx", loadOptions);
+const convertOptions = new PdfConvertOptions();
 
 console.log(`Spreadsheet document converted successfully to ${outputPath} (with hidden sheets included)`);
 converter.convert(outputPath, convertOptions);
+```
+
+### Set rows and columns per page
+
+The following code snippet shows how to convert a spreadsheet and limit rows and columns per page:
+
+```js
+import { Converter, PdfConvertOptions, SpreadsheetLoadOptions } from '@groupdocs/groupdocs.conversion';
+
+const loadOptions = new SpreadsheetLoadOptions();
+loadOptions.setRowsPerPage(20);
+loadOptions.setColumnsPerPage(10);
+
+const converter = new Converter("input.xlsx", loadOptions);
+converter.convert("converted.pdf", new PdfConvertOptions());
 ```

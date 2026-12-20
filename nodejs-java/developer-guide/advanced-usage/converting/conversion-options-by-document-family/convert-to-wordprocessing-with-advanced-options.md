@@ -21,11 +21,13 @@ hideChildren: False
 The following code snippet shows how to convert to WordProcessing document with advanced options:
 
 ```js
-const converter = new groupdocs.conversion.Converter("sample.pdf");
-const convertOptions = new groupdocs.conversion.WordProcessingConvertOptions();
+import { Converter, WordProcessingConvertOptions, WordProcessingFileType } from '@groupdocs/groupdocs.conversion';
+
+const converter = new Converter("sample.pdf");
+const convertOptions = new WordProcessingConvertOptions();
 
 convertOptions.setPageNumber(2);
 convertOptions.setPagesCount(1);
-convertOptions.setFormat(groupdocs.conversion.WordProcessingFileType.Odt);
+convertOptions.setFormat(WordProcessingFileType.Odt);
 converter.convert("converted.odt", convertOptions);
 ```

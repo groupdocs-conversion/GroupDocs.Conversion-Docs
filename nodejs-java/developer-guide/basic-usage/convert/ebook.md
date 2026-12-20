@@ -34,7 +34,7 @@ eBook files are electronic files that can be opened on digital devices known as 
 
 ## Supported eBook file conversions
 
-{{< include file="/conversion/java/_includes/supported-conversions/ebook.md" type="page" >}}
+{{< include file="/conversion/nodejs-java/_includes/supported-conversions/ebook.md" type="page" >}}
 
 ## Convert from eBook formats
 
@@ -42,10 +42,12 @@ With [GroupDocs.Conversion](https://products.groupdocs.com/conversion/nodejs-jav
 For example, an eBook to PDF conversion code snippet looks like this:
 
 ```js
+import { Converter, PdfConvertOptions } from '@groupdocs/groupdocs.conversion';
+
 // Load the source eBook file
-const converter = new groupdocs.conversion.Converter("sample.mobi");
+const converter = new Converter("sample.mobi");
 // Set the convert options for PDF format
-const options = new groupdocs.conversion.PdfConvertOptions();
+const options = new PdfConvertOptions();
 // Convert to PDF format
 converter.convert("converted.pdf", options);
 ```
@@ -60,14 +62,16 @@ Refer to the [API reference](https://reference.groupdocs.com/conversion/nodejs-j
 
 On the other hand, converting your files to eBook format is also quite simple and natural. Minimally, all you need is to specify the desired output format in the `setFormat` method of the [EBookConvertOptions](https://reference.groupdocs.com/conversion/nodejs-java/groupdocs.conversion.options.convert/ebookconvertoptions/) class instance.
 
-The following code snippet shows how to convert a PDF document to eBook format in Java using [GroupDocs.Conversion](https://products.groupdocs.com/conversion/nodejs-java).
+The following code snippet shows how to convert a PDF document to eBook format using [GroupDocs.Conversion](https://products.groupdocs.com/conversion/nodejs-java).
 
 ```js
+import { Converter, EBookConvertOptions, EBookFileType } from '@groupdocs/groupdocs.conversion';
+
 // Load the source PDF file
-const converter = new groupdocs.conversion.Converter("sample.pdf");
+const converter = new Converter("sample.pdf");
 // Set the convert options for eBook format
-consst options = new groupdocs.conversion.EBookConvertOptions();
-options.setFormat(groupdocs.conversion.EBookFileType.Epub);
+const options = new EBookConvertOptions();
+options.setFormat(EBookFileType.Epub);
 // Convert to eBook format
 converter.convert("converted.epub", options);
 ```

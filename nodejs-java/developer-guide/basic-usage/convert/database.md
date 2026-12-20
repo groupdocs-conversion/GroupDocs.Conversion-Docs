@@ -33,7 +33,7 @@ Popular database file extensions and their file formats include SQLite, DB, ACCD
 
 ## Supported database file conversions
 
-{{< include file="/conversion/java/_includes/supported-conversions/database.md" type="page" >}}
+{{< include file="/conversion/nodejs-java/_includes/supported-conversions/database.md" type="page" >}}
 
 ## Convert from database formats
 
@@ -42,10 +42,12 @@ For example, a LOG to PDF conversion code snippet looks like this:
 
 
 ```js
+import { Converter, PdfConvertOptions } from '@groupdocs/groupdocs.conversion';
+
 // Load the source LOG file
-const converter = new groupdocs.conversion.Converter("sample.log")
+const converter = new Converter("sample.log")
 // Set the convert options for PDF format
-const options = new groupdocs.conversion.PdfConvertOptions()
+const options = new PdfConvertOptions()
 // Convert to PDF format
 converter.convert("converted.pdf", options)
 ```

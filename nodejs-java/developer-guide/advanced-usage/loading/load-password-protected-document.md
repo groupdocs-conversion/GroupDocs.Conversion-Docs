@@ -19,10 +19,12 @@ To load and convert a password-protected document, follow these steps:
 The following code snippet shows how to convert password-protected document:
 
 ```js
-const loadOptions = new groupdocs.conversion.WordProcessingLoadOptions()
+import { Converter, PdfConvertOptions, WordProcessingLoadOptions } from '@groupdocs/groupdocs.conversion';
+
+const loadOptions = new WordProcessingLoadOptions()
 loadOptions.setPassword("12345");
 
-const converter = new groupdocs.conversion.Converter("sample_with_password.docx", loadOptions);
-const convertOptions =  new groupdocs.conversion.PdfConvertOptions();
+const converter = new Converter("sample_with_password.docx", loadOptions);
+const convertOptions =  new PdfConvertOptions();
 converter.convert("converted.pdf", convertOptions);
 ```

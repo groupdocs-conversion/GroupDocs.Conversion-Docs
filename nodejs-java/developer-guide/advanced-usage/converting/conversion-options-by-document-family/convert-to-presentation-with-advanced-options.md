@@ -17,10 +17,12 @@ hideChildren: False
 The following code snippet shows how to convert to Presentation with advanced options:
 
 ```js
-const converter = new groupdocs.conversion.Converter("sample.docx");
-const convertOptions = new groupdocs.conversion.PresentationConvertOptions();
+import { Converter, PresentationConvertOptions, PresentationFileType } from '@groupdocs/groupdocs.conversion';
+
+const converter = new Converter("sample.docx");
+const convertOptions = new PresentationConvertOptions();
 convertOptions.setPageNumber(2);
 convertOptions.setPagesCount(1);
-convertOptions.setFormat(groupdocs.conversion.PresentationFileType.Ppt);
+convertOptions.setFormat(PresentationFileType.Ppt);
 converter.convert("converted.ppt", convertOptions);
 ```

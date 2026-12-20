@@ -31,7 +31,7 @@ Email file formats are used by email applications to store their various data in
 
 ## Supported email file conversions
 
-{{< include file="/conversion/java/_includes/supported-conversions/email-and-outlook.md" type="page" >}}
+{{< include file="/conversion/nodejs-java/_includes/supported-conversions/email-and-outlook.md" type="page" >}}
 
 ## Convert from email formats
 
@@ -39,10 +39,12 @@ With [GroupDocs.Conversion](https://products.groupdocs.com/conversion/nodejs-jav
 For example, MSG to PDF conversion code snippet looks like this:
 
 ```js
+import { Converter, PdfConvertOptions } from '@groupdocs/groupdocs.conversion';
+
 // Load the source MSG file
-const converter = new groupdocs.conversion.Converter("sample.msg");
+const converter = new Converter("sample.msg");
 // Set the convert options for PDF format
-const options = new groupdocs.conversion.PdfConvertOptions();
+const options = new PdfConvertOptions();
 // Convert to PDF format
 converter.convert("converted.pdf", options);
 ```

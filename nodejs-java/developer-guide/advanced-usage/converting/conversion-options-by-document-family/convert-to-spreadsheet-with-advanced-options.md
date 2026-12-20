@@ -17,11 +17,13 @@ hideChildren: False
 The following code snippet shows how to convert to Spreadsheet with advanced options:
 
 ```js
-const converter = new groupdocs.conversion.Converter("sample.docx");
-const convertOptions = new groupdocs.conversion.SpreadsheetConvertOptions();
+import { Converter, SpreadsheetConvertOptions, SpreadsheetFileType } from '@groupdocs/groupdocs.conversion';
+
+const converter = new Converter("sample.docx");
+const convertOptions = new SpreadsheetConvertOptions();
 convertOptions.setPageNumber(2);
 convertOptions.setPagesCount(1);
-convertOptions.setFormat(groupdocs.conversion.SpreadsheetFileType.Xls);
+convertOptions.setFormat(SpreadsheetFileType.Xls);
 convertOptions.setZoom(150);
 
 converter.convert("converted.xls", convertOptions);

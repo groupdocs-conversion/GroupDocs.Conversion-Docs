@@ -36,17 +36,19 @@ Publisher file formats include file types such as PUB file format that is saved 
 
 ## Supported Publisher file conversions
 
-{{< include file="/conversion/java/_includes/supported-conversions/publisher.md" type="page" >}}
+{{< include file="/conversion/nodejs-java/_includes/supported-conversions/publisher.md" type="page" >}}
 
 ## Convert from Publisher formats
 
 With [GroupDocs.Conversion](https://products.groupdocs.com/conversion/nodejs-java) you can easily convert your Publisher file into another file format. For example, the Publisher to PDF conversion code snippet looks like this:
 
 ```js
+import { Converter, PdfConvertOptions } from '@groupdocs/groupdocs.conversion';
+
 // Load the source Publisher file
-const converter = new groupdocs.conversion.Converter("sample.pub");
+const converter = new Converter("sample.pub");
 // Set the convert options for PDF format
-const options = new groupdocs.conversion.PdfConvertOptions();
+const options = new PdfConvertOptions();
 // Convert to PDF format
 converter.convert("converted.pdf", options);
 ```

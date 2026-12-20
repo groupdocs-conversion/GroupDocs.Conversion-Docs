@@ -45,9 +45,11 @@ Use the [Converter](#) class to save an Excel workbook to PDF using its [convert
 2. Call the `convert` method and specify the output file name along with the [PdfConvertOptions](#) object as we are converting the workbook into PDF format. The converted PDF file will be saved under the selected file name.  
 
 ```js
+import { Converter, PdfConvertOptions } from '@groupdocs/groupdocs.conversion';
+
 // Load the source XLSX file
-const converter = new groupdocs.conversion.Converter("sample.xlsx");
-const options = new groupdocs.conversion.PdfConvertOptions();
+const converter = new Converter("sample.xlsx");
+const options = new PdfConvertOptions();
 // Save converted PDF file
 converter.convert("converted.pdf", options);
 ```
@@ -59,9 +61,11 @@ The main difference between HTML and MHTML is that the latter combines all docum
 The code snippet for XLSX to HTML or MHTML conversion using JavaScript programming language is pretty simple:  
 
 ```js
+import { Converter, MarkupConvertOptions } from '@groupdocs/groupdocs.conversion';
+
 // Load the source XLSX file
-const converter = new groupdocs.conversion.Converter("sample.xlsx");
-const options = new groupdocs.conversion.MarkupConvertOptions();
+const converter = new Converter("sample.xlsx");
+const options = new MarkupConvertOptions();
 // Save converted HTML file
 converter.convert("converted.html", options);
 ```
@@ -69,8 +73,10 @@ converter.convert("converted.html", options);
 When converting to MHTML you may use the same code example as above, just call the `setFormat` method of the [MarkupConvertOptions](#) like this:  
 
 ```js
-const options = new groupdocs.conversion.MarkupConvertOptions();
-options.setFormat(groupdocs.conversion.MarkupFileType.Mhtml);
+import { MarkupConvertOptions, MarkupFileType } from '@groupdocs/groupdocs.conversion';
+
+const options = new MarkupConvertOptions();
+options.setFormat(MarkupFileType.Mhtml);
 ```
 
 ## Convert Excel workbook to DOCX
@@ -80,9 +86,11 @@ The GroupDocs.Conversion library empowers you with the ability to convert Micros
 Here is a complete code example for XLSX to DOCX conversion using JavaScript language below:
 
 ```js
+import { Converter, WordProcessingConvertOptions } from '@groupdocs/groupdocs.conversion';
+
 // Load the source XLSX file
-const converter = new groupdocs.conversion.Converter("sample.xlsx");
-const options = new groupdocs.conversion.WordProcessingConvertOptions();
+const converter = new Converter("sample.xlsx");
+const options = new WordProcessingConvertOptions();
 // Save converted DOCX file
 converter.convert("converted.docx", options);
 ```
@@ -96,9 +104,11 @@ Similarly to other conversions, you may choose the desired presentation file for
 Please examine the code snippet that demonstrates how to convert XLSX to PPTX using JavaScript language:  
 
 ```js
+import { Converter, PresentationConvertOptions } from '@groupdocs/groupdocs.conversion';
+
 // Load the source XLS file
-const converter = new groupdocs.conversion.Converter("sample.xlsx");
-cosnt options = new groupdocs.conversion.PresentationConvertOptions();
+const converter = new Converter("sample.xlsx");
+cosnt options = new PresentationConvertOptions();
 // Save converted PPTX file
 converter.convert("converted.pptx", options);
 ```

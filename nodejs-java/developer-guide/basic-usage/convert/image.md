@@ -4,7 +4,7 @@ url: conversion/nodejs-java/convert/image
 title: Convert images
 linkTitle: Images
 weight: 50
-description: "Learn this article and check how to convert JPG, PNG, TIFF and other images into various file formats with several lines of Java code"
+description: "Learn this article and check how to convert JPG, PNG, TIFF and other images into various file formats with several lines of JavaScript code"
 keywords: Convert Image, Convert JPG, Convert PNG, Convert PSD, Convert TIFF
 productName: GroupDocs.Conversion for Node.js via Java
 hideChildren: False
@@ -36,10 +36,12 @@ Converting an image into a PDF file is a common use case for example when you ne
 3. Call the `convert` method and pass the filename for the converted PDF file and the `PdfConvertOptions` object from the previous step as parameters.
 
 ```js
+import { Converter, PdfConvertOptions } from '@groupdocs/groupdocs.conversion';
+
 // Load the source JPG file
-const converter = new groupdocs.conversion.Converter("sample.jpg");
+const converter = new Converter("sample.jpg");
 // Set the convert options for PDF format
-const options = new groupdocs.conversion.PdfConvertOptions();
+const options = new PdfConvertOptions();
 // Convert to PDF format
 converter.convert("converted.pdf", options);
 ```
@@ -53,9 +55,11 @@ If you need to get data from your previous tax returns into Excel and you only h
 ### Convert JPG to XLSX
 
 ```js
+import { Converter, SpreadsheetConvertOptions } from '@groupdocs/groupdocs.conversion';
+
 // Load the source JPG file
-const converter = new groupdocs.conversion.Converter("sample.jpg");
-const options = new groupdocs.conversion.SpreadsheetConvertOptions();
+const converter = new Converter("sample.jpg");
+const options = new SpreadsheetConvertOptions();
 // Save converted XLS file
 converter.convert("jpg-converted-to.xlsx", options);
 ```
@@ -63,9 +67,11 @@ converter.convert("jpg-converted-to.xlsx", options);
 ### Convert PNG to XLSX
 
 ```js
+import { Converter, SpreadsheetConvertOptions } from '@groupdocs/groupdocs.conversion';
+
 // Load the source PNG  file
-const converter = new groupdocs.conversion.Converter("sample.png");
-const options = new groupdocs.conversion.SpreadsheetConvertOptions();
+const converter = new Converter("sample.png");
+const options = new SpreadsheetConvertOptions();
 // Save converted XLS file
 converter.convert("png-converted-to.xlsx", options);
 ```
@@ -78,9 +84,11 @@ Let’s review several code examples in JavaScript language below and see how to
 ### Convert JPG to PPTX
 
 ```js
+import { Converter, PresentationConvertOptions } from '@groupdocs/groupdocs.conversion';
+
 // Load the source JPG file
-const converter = new groupdocs.conversion.Converter("sample.jpg");
-const options = new groupdocs.conversion.PresentationConvertOptions();
+const converter = new Converter("sample.jpg");
+const options = new PresentationConvertOptions();
 // Save converted PPT file  
 converter.convert("jpg-converted-to.pptx", options);
 ```
@@ -88,9 +96,11 @@ converter.convert("jpg-converted-to.pptx", options);
 ### Convert PNG to PPTX
 
 ```js
+import { Converter, PresentationConvertOptions } from '@groupdocs/groupdocs.conversion';
+
 // Load the source PNG file
-const converter = new groupdocs.conversion.Converter("sample.jpg");
-const options = new groupdocs.conversion.PresentationConvertOptions();
+const converter = new Converter("sample.jpg");
+const options = new PresentationConvertOptions();
 // Save converted PPT file
 converter.convert("png-converted-to.pptx", options);
 ```
@@ -100,9 +110,42 @@ converter.convert("png-converted-to.pptx", options);
 To easily transform images into Microsoft Word documents programmatically, please check the following code snippet in JavaScript:
 
 ```js
+import { Converter, WordProcessingConvertOptions } from '@groupdocs/groupdocs.conversion';
+
 // Load the source JPG file
-const converter = new groupdocs.conversion.Converter("sample.jpg");
-const options = new groupdocs.conversion.WordProcessingConvertOptions();
+const converter = new Converter("sample.jpg");
+const options = new WordProcessingConvertOptions();
 // Save converted DOCX file
 converter.convert("jpg-converted-to.docx", options);
+```
+
+## Convert HEIC images
+
+HEIC images can be converted when a decoder is supplied through `RasterImageLoadOptions.setHeicConnector(...)`. The connector implements `IHeicConnector` and returns decoded bitmap data. A decoder implementation is required.
+
+```js
+import java from 'java';
+import { Converter, ImageConvertOptions, RasterImageLoadOptions } from '@groupdocs/groupdocs.conversion';
+
+const BitmapInfo = java.import('com.groupdocs.conversion.contracts.BitmapInfo');
+
+const heicConnector = java.newProxy('com.groupdocs.conversion.integration.heic.IHeicConnector', {
+  getBitmapInfo: function(heicStream) {
+    // Decode heicStream with your HEIC library and return an Aspose Bitmap if needed.
+    return null;
+  },
+  getDecodedBitmapInfo: function(heicStream) {
+    // Decode heicStream with your HEIC library and return packed pixels.
+    const width = 1;
+    const height = 1;
+    const pixels = java.newArray('byte', [0, 0, 0, 255]);
+    return BitmapInfo.create(pixels, width, height, BitmapInfo.PixelFormat.Bgra32);
+  }
+});
+
+const loadOptions = new RasterImageLoadOptions();
+loadOptions.setHeicConnector(heicConnector);
+
+const converter = new Converter("image.heic", loadOptions);
+converter.convert("image.png", new ImageConvertOptions());
 ```

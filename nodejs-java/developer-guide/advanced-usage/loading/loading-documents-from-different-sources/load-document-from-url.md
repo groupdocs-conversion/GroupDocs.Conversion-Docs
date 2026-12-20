@@ -8,35 +8,18 @@ keywords: Load document from URL, Load document by URL GroupDocs.Conversion
 productName: GroupDocs.Conversion for Node.js via Java
 hideChildren: False
 ---
-The following code snippet shows how to convert a document from an URL:
+The following code snippet shows how to convert a document from a URL:
 
 ```js
-const fetch = require('node-fetch');
+import java from 'java';
+import { Converter, PdfConvertOptions, StreamHelper } from '@groupdocs/groupdocs.conversion';
 
-async function fetchUrl(url) {
-    try {
-        const response = await fetch(url);
-        
-        if (!response.ok) {
-            throw new Error(`URL fetch error: ${response.statusText}`);
-        }
+const URL = java.import('java.net.URL');
+const url = 'https://github.com/groupdocs-conversion/GroupDocs.Conversion-for-Node.js-via-Java/blob/master/Examples/Resources/SampleFiles/sample.docx?raw=true';
 
-        const stream = response.body;
-        return stream;
-    } catch (error) {
-        throw new Error(error);
-    }
-}
+const stream = new URL(url).openStream();
+const streamSupplier = StreamHelper.getInputStreamSupplier(stream);
 
-const url = 'https://github.com/groupdocs-conversion/GroupDocs.Conversion-for-Node.js-via-Java/blob/master/Examples/Resources/SampleFiles/sample.docx?raw=true'
-
-try {
-    const stream = await fetchUrl(url)
-    const converter = new groupdocs.conversion.Converter(stream);
-    const convertOptions = new groupdocs.conversion.PdfConvertOptions();
-    converter.convert('loadDocumentFromUrl.pdf', convertOptions);
-
-}catch(e){
-    throw new Error(e);
-}
+const converter = new Converter(streamSupplier);
+converter.convert('loadDocumentFromUrl.pdf', new PdfConvertOptions());
 ```

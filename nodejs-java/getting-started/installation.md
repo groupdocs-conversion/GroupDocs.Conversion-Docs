@@ -61,17 +61,17 @@ Create a small script (e.g., `check.js`) and run it with Node.js:
 {{< tabs "check_installation" >}}
 
 {{< tab "check.js" >}}  
-{{< highlight javascript "" >}}
+{{< highlight js "" >}}
+import { Converter } from '@groupdocs/groupdocs.conversion';
 
 try {
-  const conversion = require('@groupdocs/groupdocs.conversion');
-  console.log('GroupDocs.Conversion loaded:', typeof conversion === 'object');
+  console.log('GroupDocs.Conversion loaded:', typeof Converter === 'function');
   console.log('Java bridge initialized successfully.');
+  process.exit(0);
 } catch (e) {
   console.error('Failed to load GroupDocs.Conversion:', e);
   process.exit(1);
 }
-
 {{< /highlight >}}
 {{< /tab >}}
 

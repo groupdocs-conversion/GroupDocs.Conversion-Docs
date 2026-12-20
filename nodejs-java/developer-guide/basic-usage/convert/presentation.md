@@ -4,7 +4,7 @@ url: conversion/nodejs-java/convert/presentation
 title: Convert presentations
 linkTitle: Presentations
 weight: 40
-description: "This article demonstrates how to convert PowerPoint presentations of PPT, PPTX, ODP to other formats with couple lines of Java code."
+description: "This article demonstrates how to convert PowerPoint presentations of PPT, PPTX, ODP to other formats with a couple of lines of JavaScript code."
 keywords: Convert presentation, Convert PPT, Convert PPTX
 productName: GroupDocs.Conversion for Node.js via Java
 hideChildren: False
@@ -31,9 +31,11 @@ The key difference between these two formats is that PPT specifies the Binary Fi
 The basic PPT to PPTX conversion could be performed using the code snippet below. The sequence of required steps is quite intuitive - load source PPT file into [Converter](#) object and call [convert](#) method to save converted PPTX file. The PPTX format is chosen as the default format when instantiating the [PresentationConvertOptions](#) object without calling the [setFormat](#) method explicitly.
 
 ```js
+import { Converter, PresentationConvertOptions } from '@groupdocs/groupdocs.conversion';
+
 // Load the source PPT file
-const converter = new groupdocs.conversion.Converter("sample.ppt");
-const options = new groupdocs.conversion.PresentationConvertOptions();
+const converter = new Converter("sample.ppt");
+const options = new PresentationConvertOptions();
 // Save converted PPTX file
 converter.convert("converted.pptx", options);
 ```
@@ -41,9 +43,11 @@ converter.convert("converted.pptx", options);
 An opposite conversion from PPTX to PPT is also could be implemented with a minimum of JavaScript code. The main difference is that you should call the [setFormat](#) method with the [FileTypes.PresentationFileType.Ppt](#) argument. Please take a look at the code example below:  
 
 ```js
+import { Converter, PresentationConvertOptions, PresentationFileType } from '@groupdocs/groupdocs.conversion';
+
 // Load the source PPTX file
-const converter = new groupdocs.conversion.Converter("sample.ppt");
-const options = new groupdocs.conversion.PresentationConvertOptions();
+const converter = new Converter("sample.ppt");
+const options = new PresentationConvertOptions();
 options.setFormat(PresentationFileType.Ppt);
 // Save converted PPT file
 converter.convert("converted.ppt", options);
@@ -60,9 +64,11 @@ The actual process of conversion is very simple - provide your presentation file
 Here is an example of converting a PPTX presentation to PDF format. As you can see it's pretty simple and straightforward.  
 
 ```js
+import { Converter, PdfConvertOptions } from '@groupdocs/groupdocs.conversion';
+
 // Load the source PPTX file
-const converter = new groupdocs.conversion.Converter("sample.ppt");
-const options = new groupdocs.conversion.PdfConvertOptions();
+const converter = new Converter("sample.ppt");
+const options = new PdfConvertOptions();
 // Save converted PDF file
 converter.convert("converted.pdf", options);
 ```
@@ -74,9 +80,11 @@ Files with PPSM extension represent Macro-enabled Slide Show file format created
 The JavaScript code required for converting PPSM into PDF is provided below.
 
 ```js
+import { Converter, PdfConvertOptions } from '@groupdocs/groupdocs.conversion';
+
 // Load the source PPSM file
-const converter = new groupdocs.conversion.Converter("sample.ppsm");
-const options = new groupdocs.conversion.PdfConvertOptions();
+const converter = new Converter("sample.ppsm");
+const options = new PdfConvertOptions();
 // Save converted PDF file
 converter.convert("converted.pdf", options);
 ```
@@ -89,12 +97,14 @@ No matter which image format you choose - GroupDocs.Conversion supports a wide r
 Here is a code snippet that shows how to convert PPTX to PNG image in JavaScript programming language:
 
 ```js
+import { Converter, ImageConvertOptions, ImageFileType } from '@groupdocs/groupdocs.conversion';
+
 const outputFileTemplate = "converted-page-.png";
 // Load the source PPTX file
-const converter = new groupdocs.conversion.Converter("sample.pptx");
+const converter = new Converter("sample.pptx");
 // Set the convert options for PNG format
-const options = new groupdocs.conversion.ImageConvertOptions();
-options.setFormat(groupdocs.conversion.ImageFileType.Png);  
+const options = new ImageConvertOptions();
+options.setFormat(ImageFileType.Png);  
 // Convert to PNG format
 converter.convert(outputFileTemplate, options);
 ```
