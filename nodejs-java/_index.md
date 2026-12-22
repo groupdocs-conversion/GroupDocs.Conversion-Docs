@@ -27,7 +27,7 @@ structuredData:
 
 GroupDocs.Conversion for Node.js via Java is a powerful multi-format document conversion API designed as a middle-ware for JavaScript applications.  
 
-It allows you to enhance your app with the capability to convert back and forth over 50 document and image file formats.  
+It allows you to enhance your app with the capability to convert back and forth over 170 document and image file formats.  
 
 Node.js API to accurately convert documents & image file formats in any types of JavaScript application. Supports adding image watermarks while conversion.
 

@@ -4,7 +4,7 @@ This repository contains Markdown files used to generate [GroupDocs.Conversion](
 
 ## About GroupDocs.Conversion
 
-[GroupDocs.Conversion](https://products.groupdocs.com/conversion/) is a document conversion SDK that enables you to convert files between 100+ formats including PDF, Word, Excel, PowerPoint, images, and more.
+[GroupDocs.Conversion](https://products.groupdocs.com/conversion/) is a document conversion SDK that enables you to convert files between 170+ formats including PDF, Word, Excel, PowerPoint, images, and more.
 
 Available for .NET, Java, Node.js, and Python.
 

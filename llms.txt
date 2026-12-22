@@ -1,0 +1,30 @@
+# GroupDocs.Conversion documentation
+
+> On-premise SDK docs for converting documents between PDF, Word, Excel, PowerPoint, OpenDocument, email, CAD, archive, image and related formats.
+> Platforms: net | java | python-net | nodejs-java | mcp
+> Node.js via Java 26.12: 174 load formats in the Node.js table; pages say 170+. Quote each platform's own table.
+
+## Hubs
+
+- https://docs.groupdocs.com/conversion/net/
+- https://docs.groupdocs.com/conversion/java/
+- https://docs.groupdocs.com/conversion/python-net/
+- https://docs.groupdocs.com/conversion/nodejs-java/
+- https://docs.groupdocs.com/conversion/mcp/
+
+## Formats (authoritative tables; the lists differ per platform)
+
+- https://docs.groupdocs.com/conversion/net/supported-file-formats/
+- https://docs.groupdocs.com/conversion/java/supported-file-formats/
+- https://docs.groupdocs.com/conversion/python-net/supported-file-formats/
+- https://docs.groupdocs.com/conversion/nodejs-java/supported-file-formats/
+- https://docs.groupdocs.com/conversion/mcp/supported-formats/
+
+## Related surfaces
+
+- Products: https://products.groupdocs.com/conversion/
+- Releases: https://releases.groupdocs.com/conversion/
+- API reference: https://reference.groupdocs.com/conversion/
+- Node.js package: @groupdocs/groupdocs.conversion (npm)
+- MCP (link only): https://docs.groupdocs.com/mcp
+- Agent guide in-repo: AGENTS.md
