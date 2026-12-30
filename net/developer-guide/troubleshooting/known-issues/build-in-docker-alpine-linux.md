@@ -11,57 +11,44 @@ hideChildren: False
 
 ## Build web API project with GroupDocs.Conversion in Docker
 
-To build an web API which is using GroupDocs.Conversion for .NET in docker container with Alpine Linux use this sample Docker file:
+To build a web API that uses GroupDocs.Conversion for .NET in a Docker container with Alpine Linux, use this sample Docker file:
 
 ```docker
-FROM mcr.microsoft.com/dotnet/aspnet:6.0-alpine AS base
+FROM mcr.microsoft.com/dotnet/aspnet:8.0-alpine AS base
 WORKDIR /app
-EXPOSE 80
+EXPOSE 8080
+
 ENV DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false
+RUN apk add --no-cache icu-libs fontconfig gcompat libstdc++ msttcorefonts-installer
+RUN update-ms-fonts && fc-cache -f
 
-RUN apk add --no-cache icu-libs krb5-libs libgcc libintl libssl1.1 libstdc++ zlib
-RUN apk add --no-cache ffmpeg libgdiplus
-
-RUN apk add --no-cache msttcorefonts-installer fontconfig
-RUN update-ms-fonts && fc-cache fc-cache -f
-
-FROM mcr.microsoft.com/dotnet/sdk:6.0-alpine AS build
+FROM mcr.microsoft.com/dotnet/sdk:8.0-alpine AS build
 WORKDIR /src
-COPY ["YourApi/YourApi.csproj", "TestApi/"]
+COPY ["YourApi/YourApi.csproj", "YourApi/"]
 RUN dotnet restore "YourApi/YourApi.csproj"
 COPY . .
 WORKDIR "/src/YourApi"
-RUN dotnet build "YourApi.csproj" -c Release -o /app/build
-
-FROM build AS publish
 RUN dotnet publish "YourApi.csproj" -c Release -o /app/publish
 
 FROM base AS final
 WORKDIR /app
-COPY --from=publish /app/publish .
+COPY --from=build /app/publish .
 ENTRYPOINT ["dotnet", "YourApi.dll"]
 ```
 
-As you can see the process is the same as building a regular web API project in docker. The main difference is the installation of needed libraries which allows GroupDocs.Conversion for .NET to work properly in a docker container:
+The process is the same as building a regular web API project in Docker. The main difference is the installation of the packages that GroupDocs.Conversion for .NET needs in a container:
 
 ```docker
 ENV DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false
-
-RUN apk add --no-cache icu-libs krb5-libs libgcc libintl libssl1.1 libstdc++ zlib
-RUN apk add --no-cache ffmpeg libgdiplus
-
-RUN apk add --no-cache msttcorefonts-installer fontconfig
-RUN update-ms-fonts && fc-cache fc-cache -f
+RUN apk add --no-cache icu-libs fontconfig gcompat libstdc++ msttcorefonts-installer
+RUN update-ms-fonts && fc-cache -f
 ```
 
-Also please do not forget to add runtimeconfig.template.json file next to your project file with the following content:
+* `icu-libs` and `DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false` turn on the culture support that conversions need. The Alpine .NET images turn it off.
+* `gcompat` and `libstdc++` are needed to convert presentations.
+* `msttcorefonts-installer` and `update-ms-fonts` install the Microsoft fonts.
 
-```json
-{
-    "configProperties": {
-        "System.Drawing.EnableUnixSupport": true
-    }
-}
-```
+## Optional packages
 
-This will prevent exception "The type initializer for `gdip` throws exception". To learn more about this [read here](https://docs.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/6.0/system-drawing-common-windows-only).
+* **XBRL and iXBRL to spreadsheet:** add the [System.Drawing.Common](https://www.nuget.org/packages/System.Drawing.Common/4.7.3) 4.7.3 package to your project and install `libgdiplus` in the image: `apk add --no-cache libgdiplus`. No other conversion needs them.
+* **Audio and video:** GroupDocs.Conversion converts these formats through a connector that you implement. If your connector uses FFmpeg, install `ffmpeg` in the image. See [Convert video]({{< ref "conversion/net/developer-guide/basic-usage/convert/video.md" >}}).

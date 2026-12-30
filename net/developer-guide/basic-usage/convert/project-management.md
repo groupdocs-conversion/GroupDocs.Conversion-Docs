@@ -51,3 +51,23 @@ using (var converter = new GroupDocs.Conversion.Converter("sample-project.mpp"))
 ```
 
 Put it simply - you just load an MPP file into the `Converter` class, select the desired output format and **GroupDocs.Conversion** does all the rest. 
+
+### Set the timeline of the Gantt chart
+
+Since version 26.12, you can choose the dates the Gantt chart covers and its timescale. The following code snippet draws the first quarter of 2026 with one column per day:
+
+```csharp
+Func<LoadContext, LoadOptions> getLoadOptions = loadContext => new ProjectManagementLoadOptions
+{
+    StartDate = new DateTime(2026, 1, 1),
+    EndDate = new DateTime(2026, 3, 31),
+    Timescale = ProjectManagementTimescale.Days
+};
+using (Converter converter = new Converter("sample-project.mpp", getLoadOptions))
+{
+    PdfConvertOptions options = new PdfConvertOptions();
+    converter.Convert("converted.pdf", options);
+}
+```
+
+See [Load project management document with options]({{< ref "conversion/net/developer-guide/advanced-usage/loading/load-options-for-different-document-types/load-project-management-document-with-options.md" >}}) for all options.

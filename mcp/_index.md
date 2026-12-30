@@ -75,7 +75,7 @@ Exact config blocks for every client: [Register in AI clients]({{< ref "conversi
 
 | | Docker (recommended) | NuGet (`dnx`) |
 |---|---|---|
-| Prerequisites | Docker only | .NET 10 SDK (+ `libgdiplus` on Linux/macOS) |
+| Prerequisites | Docker only | .NET 10 SDK (+ `libfontconfig1` and fonts on Linux, `mono-libgdiplus` on macOS) |
 | Native dependencies | bundled in the image | installed by you (or the setup script) |
 | Package | `ghcr.io/groupdocs-conversion/conversion-net-mcp` | `GroupDocs.Conversion.Mcp` on NuGet |
 | Architectures | linux/amd64 + linux/arm64 (Apple Silicon native) | any OS with .NET 10 |

@@ -4,7 +4,7 @@ url: conversion/mcp/troubleshooting-faq
 title: Troubleshooting & FAQ
 weight: 5
 description: "Solutions to the most common GroupDocs.Conversion MCP server issues — server not appearing in the client, startup failures, missing native dependencies, and first-launch timeouts."
-keywords: MCP server not showing up in Claude Desktop, Claude can't see MCP tools, MCP server failed to start, dnx command not found, libgdiplus not found error, remove watermark evaluation
+keywords: MCP server not showing up in Claude Desktop, Claude can't see MCP tools, MCP server failed to start, dnx command not found, No font was found error, remove watermark evaluation
 productName: GroupDocs.Conversion MCP Server
 toc: True
 ---
@@ -32,7 +32,7 @@ These are properties of the build you run rather than of MCP, so the fixes live 
 | Symptom | Where the fix is |
 |---|---|
 | `dnx: command not found` | [.NET troubleshooting]({{< ref "conversion/net/mcp/troubleshooting.md" >}}#dnx-command-not-found) — `dnx` ships inside the .NET 10 SDK |
-| `DllNotFoundException: libgdiplus` on Linux/macOS | [.NET troubleshooting]({{< ref "conversion/net/mcp/troubleshooting.md" >}}#dllnotfoundexception-libgdiplus) — install the native graphics libraries, or use the Docker image |
+| `No font was found` or `Install the native library it needs on the machine` on Linux/macOS | [.NET troubleshooting]({{< ref "conversion/net/mcp/troubleshooting.md" >}}#missing-native-libraries-or-fonts) — install the native libraries and fonts, or use the Docker image |
 | "docker daemon not reachable" | [.NET troubleshooting]({{< ref "conversion/net/mcp/troubleshooting.md" >}}#docker-daemon-not-reachable) — start Docker Desktop or `dockerd` |
 
 ## How do I remove the evaluation watermark?

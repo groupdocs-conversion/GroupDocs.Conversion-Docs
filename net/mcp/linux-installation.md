@@ -5,13 +5,13 @@ aliases:
     - /conversion/mcp/getting-started/linux-installation/
 title: Install on Linux
 weight: 3
-description: "Install the GroupDocs.Conversion MCP server on Linux with the setup bootstrapper (installs PowerShell, Docker or the .NET 10 SDK with libgdiplus and libfontconfig1) and the guided installer."
-keywords: install MCP server Linux, MCP server Ubuntu, libgdiplus MCP error, self-hosted document conversion Linux
+description: "Install the GroupDocs.Conversion MCP server on Linux with the setup bootstrapper (installs PowerShell, Docker or the .NET 10 SDK with libfontconfig1 and the Microsoft fonts) and the guided installer."
+keywords: install MCP server Linux, MCP server Ubuntu, MCP server missing fonts Linux, self-hosted document conversion Linux
 productName: GroupDocs.Conversion MCP Server for .NET
 toc: True
 ---
 
-Install the GroupDocs.Conversion MCP server on **Linux** with the setup bootstrapper — it installs PowerShell (`pwsh`) plus Docker, or the .NET 10 SDK with `libgdiplus` and `libfontconfig1` — and then the guided installer:
+Install the GroupDocs.Conversion MCP server on **Linux** with the setup bootstrapper — it installs PowerShell (`pwsh`) plus Docker, or the .NET 10 SDK with `libfontconfig1` and the Microsoft fonts — and then the guided installer:
 
 ```bash
 git clone https://github.com/groupdocs/GroupDocs.Mcp.Installer.git
@@ -26,11 +26,11 @@ pwsh ./install-groupdocs-mcp.ps1 -Interactive
 
 * **Always:** PowerShell 7 (`pwsh`) — runs the installer scripts.
 * **Docker channel (recommended):** docker engine (`sudo apt-get install -y docker.io`); the script adds you to the `docker` group — **log out/in** (or `newgrp docker`) before the first run.
-* **NuGet channel:** .NET 10 SDK (`sudo apt-get install -y dotnet-sdk-10.0`) plus native graphics dependencies:
+* **NuGet channel:** .NET 10 SDK (`sudo apt-get install -y dotnet-sdk-10.0`) plus `libfontconfig1` and the Microsoft fonts:
 
 ```bash
 sudo apt-get install -y --no-install-recommends \
-  libgdiplus libfontconfig1 ttf-mscorefonts-installer
+  libfontconfig1 ttf-mscorefonts-installer
 ```
 
 ## Install
@@ -65,7 +65,7 @@ A passing run completes the MCP handshake (the server's tools listed) and — wh
 
 ## Linux-specific troubleshooting
 
-* **`DllNotFoundException: libgdiplus`** in tool responses — the NuGet-channel native deps are missing; run the `apt-get install` line above, or switch to the docker channel where they are bundled.
+* **`No font was found`** or **`Install the native library it needs on the machine`** in tool responses — the NuGet-channel native deps are missing; run the `apt-get install` line above, or switch to the docker channel where they are bundled.
 * **`docker: permission denied`** — your user is not in the `docker` group yet; `newgrp docker` or re-login.
 * **Fonts look wrong in converted output** — install `ttf-mscorefonts-installer` (the setup script pre-accepts its EULA via debconf).
 
