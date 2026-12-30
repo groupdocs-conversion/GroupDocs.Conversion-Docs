@@ -8,23 +8,37 @@ description: "Learn how to convert PDF, Word, spreadsheet, presentation, email a
 keywords: Convert to DocLang, Convert from DocLang, DCLG, DCLX, DocLang for language models, Convert PDF to DocLang, Convert DOCX to DocLang
 productName: GroupDocs.Conversion for .NET
 toc: True
+structuredData:
+    showOrganization: True
+    application:    
+        name: Convert DocLang in C#    
+        description: Convert documents to and from DocLang natively with high performance using C# language and GroupDocs.Conversion for .NET APIs
+        productCode: conversion
+        productPlatform: net 
+    showVideo: True
+    howTo:
+        name: How to convert PDF to DocLang in C# 
+        description: Learn how to convert PDF to DocLang in C# step by step
+        steps:
+        - name: Load source PDF file 
+          text: Create an instance of Converter class and pass source PDF file path as a constructor parameter. You may specify absolute or relative file paths as per your requirements. 
+        - name: Specify convert options 
+          text: Create an instance of DocLangConvertOptions class.
+        - name: Convert to DocLang and save result 
+          text: Call Converter class Convert method and pass the filename for the converted DCLX file and the DocLangConvertOptions object from the previous step as parameters.
 ---
 
-## About DocLang
+## About DocLang file formats
 
 DocLang is an XML description of a document made for language models. It records what each element of a document is (a heading, a paragraph, a table, a picture), where it sits on its page and how its pieces connect. Learn more about the format in the [DocLang project](https://github.com/doclang-project/doclang).
 
-GroupDocs.Conversion supports two DocLang file types, both as a source and as a target, since version 26.11:
+GroupDocs.Conversion supports two DocLang file types, both as a source and as a target, since version 26.11: DCLG, bare DocLang markup with no pictures, and DCLX, an archive that holds the markup together with the document's pictures and, optionally, a picture of every page.
 
-| Format | Description |
-|---|---|
-| [DCLG](https://reference.groupdocs.com/conversion/net/groupdocs.conversion.filetypes/doclangfiletype/dclg/) | Bare DocLang markup: an XML document whose root is `doclang`. It holds no picture payload. |
-| [DCLX](https://reference.groupdocs.com/conversion/net/groupdocs.conversion.filetypes/doclangfiletype/dclx/) | A DocLang archive: an Open Packaging Conventions package that holds the DocLang markup, the pictures of the document and, optionally, a picture of every page. |
+## Supported DocLang file conversions
 
-## Supported DocLang conversions
+{{< include file="/conversion/net/_includes/supported-conversions/doclang.md" type="page" >}}
 
-* **To DocLang:** every document that converts to a Word format converts to DCLG and DCLX — PDF, Word-processing, spreadsheet, presentation, email and Outlook, web, eBook, image, CAD, diagram, note, page description language, project management, Publisher, GIS, XML and JSON documents, and the documents inside archives.
-* **From DocLang:** a DocLang document converts to every format a DOCX document converts to — PDF, Word-processing, web, image, spreadsheet, presentation, eBook, page description language (XPS, PS, PCL) and SVG. DocLang to DocLang is not supported.
+Conversions to DocLang appear in the tables of the source formats: every document that converts to a Word format also converts to DCLG and DCLX. DocLang to DocLang is not supported.
 
 ## Convert to DocLang
 

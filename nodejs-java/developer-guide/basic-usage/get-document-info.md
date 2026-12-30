@@ -15,7 +15,9 @@ To get document information, use the [Converter.getDocumentInfo()](#) method. It
 To iterate through the document information properties, use the [getPropertyNames()](#) and [getProperty()](#) methods. The following code snippet shows how to list all the available document information properties:
 
 ```js
-const converter = new groupdocs.conversion.Converter("sample.txt");
+import { Converter } from '@groupdocs/groupdocs.conversion';
+
+const converter = new Converter("sample.txt");
 const info = converter.getDocumentInfo();
 const props = info.getPropertyNames();
 props.spliterator().getExactSizeIfKnown();
@@ -41,7 +43,9 @@ The samples below show how to obtain document info for various formats.
 ### PDF documents
 
 ```js
-const converter = new groupdocs.conversion.Converter("sample-toc.pdf");
+import { Converter } from '@groupdocs/groupdocs.conversion';
+
+const converter = new Converter("sample-toc.pdf");
 const pdfInfo = converter.getDocumentInfo();
 
 console.log("Author: " + pdfInfo.getAuthor());
@@ -65,7 +69,9 @@ for(let i = 0; i < pdfTOC.size(); i++) {
 ### Project management documents
 
 ```js
-const converter = new groupdocs.conversion.Converter("foobar.mpp");
+import { Converter } from '@groupdocs/groupdocs.conversion';
+
+const converter = new Converter("foobar.mpp");
 const docInfo = converter.getDocumentInfo();
 
 console.log("Creation date: " + docInfo.getCreationDate());
@@ -73,13 +79,15 @@ console.log("Start date: " + docInfo.getStartDate());
 console.log("End date: " + docInfo.getEndDate());
 console.log("Format: " + docInfo.getFormat());
 console.log("Size: " + docInfo.getSize());
-console.log("Tasks count: " + docInfo.getTasksCount());        
+console.log("Tasks count: " + docInfo.getTasksCount());
 ```
 
 ### Images
 
 ```js
-const converter = new groupdocs.conversion.Converter("image.png");
+import { Converter } from '@groupdocs/groupdocs.conversion';
+
+const converter = new Converter("image.png");
 const docInfo = converter.getDocumentInfo();
 
 console.log("Bits per pixel: " + docInfo.getBitsPerPixel());
@@ -93,7 +101,9 @@ console.log("Size: " + docInfo.getSize());
 ### Presentations
 
 ```js
-const converter = new groupdocs.conversion.Converter("presentation.ppt");
+import { Converter } from '@groupdocs/groupdocs.conversion';
+
+const converter = new Converter("presentation.ppt");
 const docInfo = converter.getDocumentInfo();
 
 console.log("Author: " + docInfo.getAuthor());
@@ -102,13 +112,15 @@ console.log("Format: " + docInfo.getFormat());
 console.log("Is Password Protected: " + docInfo.isPasswordProtected());    
 console.log("Pages count: " + docInfo.getPagesCount());
 console.log("Size: " + docInfo.getSize());
-console.log("Title: " + docInfo.getTitle());               
+console.log("Title: " + docInfo.getTitle());
 ```
 
 ### Spreadsheets
 
 ```js
-const converter = new groupdocs.conversion.Converter("table.xlsx");
+import { Converter } from '@groupdocs/groupdocs.conversion';
+
+const converter = new Converter("table.xlsx");
 const docInfo = converter.getDocumentInfo();
 
 console.log("Author: " + docInfo.getAuthor());
@@ -123,7 +135,9 @@ console.log("Worksheets Count : " + docInfo.getWorksheetsCount());
 ### CAD drawings
 
 ```js
-const converter = new groupdocs.conversion.Converter("sample.dwg");
+import { Converter } from '@groupdocs/groupdocs.conversion';
+
+const converter = new Converter("sample.dwg");
 const docInfo = converter.getDocumentInfo();
 
 console.log("Creation date: " + docInfo.getCreationDate());
@@ -131,7 +145,6 @@ console.log("Format: " + docInfo.getFormat());
 console.log("Height: " + docInfo.getHeight());
 console.log("Width: " + docInfo.getWidth());
 console.log("Size: " + docInfo.getSize());
-
 
 const layouts = docInfo.getLayouts();
 layouts.spliterator().getExactSizeIfKnown();
@@ -151,7 +164,9 @@ for(let i = 0; i < layers.size(); i++) {
 ### Emails
 
 ```js
-const converter = new groupdocs.conversion.Converter("sample.msg");
+import { Converter } from '@groupdocs/groupdocs.conversion';
+
+const converter = new Converter("sample.msg");
 const docInfo = converter.getDocumentInfo();
 
 console.log("Creation date: " + docInfo.getCreationDate());

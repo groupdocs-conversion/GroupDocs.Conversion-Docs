@@ -3,7 +3,7 @@ id: features-overview
 url: conversion/nodejs-java/features-overview
 title: Features overview
 weight: 1
-description: "Salient features of file conversion API using Java are described in this article"
+description: "Salient features of file conversion API using Node.js are described in this article"
 keywords: file conversion
 productName: GroupDocs.Conversion for Node.js via Java
 hideChildren: False

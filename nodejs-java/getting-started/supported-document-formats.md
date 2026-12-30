@@ -16,7 +16,7 @@ Need to convert files online? Try the [GroupDocs.Conversion App](https://product
 
 {{< /alert >}}
 
-This topic lists file formats supported by GroupDocs.Conversion for Node.js via Java. You can use the input below to filter supported formats by extension.
+This table lists the source (Load) and target (Save) formats supported by GroupDocs.Conversion for Node.js via Java 26.12. You can use the input below to filter supported formats by extension.
 
 {{< table-filter placeholder="Start typing to find file format" forumUrl="https://forum.groupdocs.com/c/conversion/11">}}
 

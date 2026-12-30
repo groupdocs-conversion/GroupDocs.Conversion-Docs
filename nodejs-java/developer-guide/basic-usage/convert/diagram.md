@@ -36,7 +36,7 @@ Visio file formats include file types such as VSDX, VSX, VTX, VDX, VSSX, VSTX, V
 
 ## Supported diagram file conversions
 
-{{< include file="/conversion/java/_includes/supported-conversions/diagram.md" type="page" >}}
+{{< include file="/conversion/nodejs-java/_includes/supported-conversions/diagram.md" type="page" >}}
 
 ## Convert from diagram formats
 
@@ -44,10 +44,12 @@ With [GroupDocs.Conversion](https://products.groupdocs.com/conversion/nodejs-jav
 For example, VSDX to PDF conversion code snippet looks like this:
 
 ```js
+import { Converter, PdfConvertOptions } from '@groupdocs/groupdocs.conversion';
+
 // Load the source VSDX file
-const converter = new groupdocs.conversion.Converter("sample.vsdx");
+const converter = new Converter("sample.vsdx");
 // Set the convert options for PDF format
-const options = new groupdocs.conversion.PdfConvertOptions();
+const options = new PdfConvertOptions();
 // Convert to PDF format
 converter.convert("converted.pdf", options);
 ```
@@ -61,14 +63,27 @@ Refer to the [API reference](https://reference.groupdocs.com/conversion/nodejs-j
 ## Convert to another diagram format
 
 On the other hand, converting your diagram files to another diagram format is also quite simple and natural.
-The following code snippet shows how to convert a VSDX format to a VDW format in Java using [GroupDocs.Conversion](https://products.groupdocs.com/conversion/nodejs-java).
+The following code snippet shows how to convert a VSDX format to a VDW format using [GroupDocs.Conversion](https://products.groupdocs.com/conversion/nodejs-java).
 
 ```js
+import { Converter, DiagramConvertOptions, DiagramFileType } from '@groupdocs/groupdocs.conversion';
+
 // Load the source VSDX file
-const converter = new groupdocs.conversion.Converter("sample.vsdx");
+const converter = new Converter("sample.vsdx");
 // Set the convert options for VDW format
-const options = new groupdocs.conversion.DiagramConvertOptions();
-options.setFormat(groupdocs.conversion.DiagramFileType.Vdw);
+const options = new DiagramConvertOptions();
+options.setFormat(DiagramFileType.Vdw);
 // Convert to VDW format
 converter.convert("converted.vdw", options);
+```
+
+## Convert Visio stencils
+
+Visio stencil files such as VSS and VSSX can be converted to PDF, PNG, TIFF, SVG, VSTX, and other supported targets. Each master shape is treated as a page. Use the standard page selection options to convert individual masters or a range of masters.
+
+```js
+import { Converter, PdfConvertOptions } from '@groupdocs/groupdocs.conversion';
+
+const converter = new Converter("shapes.vssx");
+converter.convert("shapes.pdf", new PdfConvertOptions());
 ```

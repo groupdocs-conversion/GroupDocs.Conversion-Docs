@@ -12,27 +12,22 @@ There might be a case when your file is not physically located on the disk. Inst
 
 To load a file from a stream, follow these steps:
 
-1.   Specify the method to obtain the file stream.
-2.   Pass the method's name to the [Converter](#) class constructor.
+1. Read the Node.js stream with `readDataFromStream`.
+2. Create a stream supplier with `StreamHelper.getInputStreamSupplier`.
+3. Pass the supplier to the `Converter` class constructor.
 
 The following code snippet serves this purpose:
 
 ```js
-const fs = require('fs')
-const outputPath = "LoadDocumentFromStream.pdf"
+import { createReadStream } from 'fs';
+import { Converter, PdfConvertOptions, StreamHelper, readDataFromStream } from '@groupdocs/groupdocs.conversion';
 
-try {
-  const readStream = fs.createReadStream("sample.docx")
-  const stream = await groupdocs.conversion.readDataFromStream(readStream)
-  const converter = new groupdocs.conversion.Converter(stream);
-  const convertOptions = new groupdocs.conversion.PdfConvertOptions()
+const readStream = createReadStream("sample.docx");
+const stream = await readDataFromStream(readStream);
+const streamSupplier = StreamHelper.getInputStreamSupplier(stream);
 
-  console.log(`Source document converted successfully to ${outputPath}`)
-  return converter.convert(outputPath, convertOptions)
-
-} catch (error) {
-  throw new Error(error)
-}
+const converter = new Converter(streamSupplier);
+converter.convert("LoadDocumentFromStream.pdf", new PdfConvertOptions());
 ```
 
 The snippet above uses the [createReadStream](https://nodejs.org/api/fs.html#filehandlecreatereadstreamoptions) method. Similarly, you can use any other type of stream. Just make sure that the source stream contains any of the [supported file formats]({{< ref "conversion/nodejs-java/getting-started/supported-document-formats.md" >}}).

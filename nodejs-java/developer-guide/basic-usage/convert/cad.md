@@ -34,7 +34,7 @@ CAD stands for Computer-Aided Design. The term CADD (for Computer-Aided Design a
 
 ## Supported CAD file conversions
 
-{{< include file="/conversion/java/_includes/supported-conversions/cad.md" type="page" >}}
+{{< include file="/conversion/nodejs-java/_includes/supported-conversions/cad.md" type="page" >}}
 
 ## Convert from CAD formats
 
@@ -42,10 +42,12 @@ With [GroupDocs.Conversion](https://products.groupdocs.com/conversion/nodejs-jav
 For example, a DWG to PDF conversion code snippet looks like this:
 
 ```js
+import { CadConvertOptions, Converter } from '@groupdocs/groupdocs.conversion';
+
 // Load the source DWG file
-const converter = new groupdocs.conversion.Converter("sample.dwg");
+const converter = new Converter("sample.dwg");
 // Set the convert options for PDF format
-const options = new groupdocs.conversion.CadConvertOptions();
+const options = new CadConvertOptions();
 // Convert to PDF format
 converter.convert("converted.pdf", options);
 ```
@@ -59,14 +61,16 @@ Refer to the [API reference](https://reference.groupdocs.com/conversion/nodejs-j
 ## Convert to another CAD format
 
 On the other hand, converting your CAD files to another CAD format is also quite simple and natural.
-The following code snippet shows how to convert a DWG document to STL in Java using [GroupDocs.Conversion](https://products.groupdocs.com/conversion/nodejs-java).
+The following code snippet shows how to convert a DWG document to STL using [GroupDocs.Conversion](https://products.groupdocs.com/conversion/nodejs-java).
 
 ```js
+import { CadConvertOptions, CadFileType, Converter } from '@groupdocs/groupdocs.conversion';
+
 // Load the source DWG file
-const converter = new groupdocs.conversion.Converter("sample.dwg")
+const converter = new Converter("sample.dwg")
 // Set the convert options for STL format
-const options = new groupdocs.conversion.CadConvertOptions()
-options.setFormat(groupdocs.conversion.CadFileType.Stl)
+const options = new CadConvertOptions()
+options.setFormat(CadFileType.Stl)
 // Convert to STL format
 converter.convert("converted.stl", options)
 ```

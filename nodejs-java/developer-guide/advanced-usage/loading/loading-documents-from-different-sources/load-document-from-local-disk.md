@@ -25,8 +25,10 @@ GroupDocs.Conversion will open the file for reading only when any other methods 
 The following code snippet shows how to load a file from a local disk:
 
 ```js
-const converter =  new groupdocs.conversion.Converter("sample.docx");
-const convertOptions =  new groupdocs.conversion.PdfConvertOptions();
+import { Converter, PdfConvertOptions } from '@groupdocs/groupdocs.conversion';
+
+const converter =  new Converter("sample.docx");
+const convertOptions =  new PdfConvertOptions();
 
 converter.convert("loadDocumentFromLocalDisk.pdf", convertOptions);
 ```

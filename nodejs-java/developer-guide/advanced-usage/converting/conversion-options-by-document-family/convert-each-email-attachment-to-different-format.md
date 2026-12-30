@@ -3,48 +3,43 @@ id: convert-each-email-attachment-to-different-format
 url: conversion/nodejs-java/convert-each-email-attachment-to-different-format
 title: Convert each email attachment to different format
 weight: 2
-description: "Follow this guide and learn how to convert email attachments to different format based on attachment type using GroupDocs.Conversion for Node.js via Java."
+description: "Follow this guide and learn how to convert email attachments to different format based on attachment type using GroupDocs.Conversion for Node.js via Java."
 keywords: Convert email attachments, Convert MSG attachments, Convert EML attachments
 productName: GroupDocs.Conversion for Node.js via Java
 hideChildren: False
 ---
-GroupDocs.Conversion provides a flexible API to control the conversion of documents that contain other documents. 
+To convert each attachment within an email to a different format using [GroupDocs.Conversion for Node.js via Java](https://products.groupdocs.com/conversion/nodejs-java/), use the [EmailLoadOptions](https://reference.groupdocs.com/conversion/nodejs-java/com.groupdocs.conversion.options.load/emailloadoptions/) class. This class provides various properties to customize the loading and conversion of email documents.
 
 The following code snippet shows how to convert each attachment to a different format based on attachment type:
 
 ```js
-const fs = require('fs').promises;
+import java from 'java';
+import { Converter, EmailFileType, EmailLoadOptions, ImageConvertOptions, PdfConvertOptions, WordProcessingConvertOptions, WordProcessingFileType } from '@groupdocs/groupdocs.conversion';
 
-const emailLoadOptions = new groupdocs.conversion.EmailLoadOptions();
-emailLoadOptions.setConvertOwned(true);
+const FileOutputStream = java.import('java.io.FileOutputStream');
+let index = 0;
+
+const emailLoadOptions = new EmailLoadOptions();
 emailLoadOptions.setConvertOwner(true);
+emailLoadOptions.setConvertOwned(true);
 emailLoadOptions.setDepth(2);
 
-const converter = new groupdocs.conversion.Converter("sample_with_attachments.eml", emailLoadOptions);
+const converter = new Converter("with-attachment.eml", emailLoadOptions);
 
-const convertOptions = new groupdocs.conversion.PdfConvertOptions();
-
-convertOptions.setPassword("12345");
-convertOptions.setDpi(300);
-
-const fileOutputStreams = [];
-try{
-    await converter.convert(async (t) => {
-        try {
-            const fileOutputStream = await fs.open(`converted-${fileOutputStreams.length}.pdf`, 'w');
-            fileOutputStreams.push(fileOutputStream);
-            return fileOutputStream;
-        } catch (e) {
-            throw new Error(e);
-        }
-    }, options);
-} finally {
-    try {
-        for (const fileOutputStream of fileOutputStreams) {
-            await fileOutputStream.close();
-        }
-    } catch (e) {
-        // throw an exception
+converter.convert(
+  (fileType) => {
+    const fileName = `converted/converted_${index}.${fileType.getExtension()}`;
+    index += 1;
+    return new FileOutputStream(fileName);
+  },
+  (sourceFileName, fileType) => {
+    if (fileType.equals(EmailFileType.Eml)) {
+      return new WordProcessingConvertOptions();
     }
-}
+    if (fileType.equals(WordProcessingFileType.Txt)) {
+      return new PdfConvertOptions();
+    }
+    return new ImageConvertOptions();
+  }
+);
 ```

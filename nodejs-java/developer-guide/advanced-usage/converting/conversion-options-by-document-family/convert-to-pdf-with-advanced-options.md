@@ -26,15 +26,17 @@ hideChildren: False
 The following code snippet shows how to convert to PDF with advanced options
 
 ```js
-const loadOptions = new groupdocs.conversion.WordProcessingLoadOptions()
+import { Converter, PdfConvertOptions, Rotation, WordProcessingLoadOptions } from '@groupdocs/groupdocs.conversion';
+
+const loadOptions = new WordProcessingLoadOptions()
 loadOptions.setPassword("12345");
 
-const converter = new groupdocs.conversion.Converter('sample.docx')
-const convertOptions = new groupdocs.conversion.PdfConvertOptions();
+const converter = new Converter('sample.docx')
+const convertOptions = new PdfConvertOptions();
 
 convertOptions.setPageNumber(2);
 convertOptions.setPagesCount(1);
-convertOptions.setRotate(groupdocs.conversion.Rotation.On180);
+convertOptions.setRotate(Rotation.On180);
 convertOptions.setDpi(300);
 convertOptions.setWidth(1024);
 convertOptions.setHeight(768);

@@ -60,22 +60,23 @@ The license can be set multiple times per app domain but we recommend doing it o
 The following code sets a license from a file.
 
 ```js
-'use strict';
+import { License } from '@groupdocs/groupdocs.conversion';
+import { existsSync } from 'fs';
 
-// Require dependencies
-const groupdocs = require('@groupdocs/groupdocs.conversion');
-const path = require('path');
+// Path to the license file
+const licensePath = 'GroupDocs.Conversion.lic';
 
-// Set license path
-const licensePath = path.resolve(__dirname, 'GroupDocs.Conversion.lic');
+// Check if license file exists
+if (!existsSync(licensePath)) {
+  console.log('License file not found. Running in evaluation mode.');
+  process.exit(0);
+}
 
-// Set the license
-const license = new groupdocs.License();
+// Create a License object and set the license
+const license = new License();
 license.setLicense(licensePath);
-console.log('License set successfully');
 
-// Exit the process
-process.exit(0);
+console.log('License set successfully.');
 ```
 
 ### Set License from Stream
@@ -83,26 +84,22 @@ process.exit(0);
 The following example shows how to load a license from a stream.
 
 ```js
-// Require dependencies
-const groupdocs = require('@groupdocs/groupdocs.conversion');
-const path = require('path');
-const fs = require('fs');
+import { License, readDataFromStream } from '@groupdocs/groupdocs.conversion';
+import { createReadStream, existsSync } from 'fs';
 
-// Set license path get stream
-const licensePath = path.resolve(__dirname, 'GroupDocs.Conversion.lic');
-const licenseStream = fs.createReadStream(licensePath);
+// Path to the license file
+const licensePath = 'GroupDocs.Conversion.lic';
 
-// Read license from stream
-groupdocs.readDataFromStream(licenseStream)
-  .then(stream => {
-    // Set the license
-    const license = new groupdocs.License();
-    license.setLicense(stream);
-    process.exit(0);
-  })
-  .catch(error => {
-    // Show error
-    console.error('Error setting license:', error);
-    process.exit(1);
-  });
+// Check if license file exists
+if (!existsSync(licensePath)) {
+  console.log('License file not found. Running in evaluation mode.');
+  process.exit(0);
+}
+
+const licenseStream = createReadStream(licensePath);
+const stream = await readDataFromStream(licenseStream);
+
+const license = new License();
+license.setLicense(stream);
+console.log('License set successfully.');
 ```

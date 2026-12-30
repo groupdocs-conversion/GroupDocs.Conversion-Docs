@@ -53,34 +53,25 @@ Let’s look at the most essential parts of the application:
 
 {{< tab "convert-file.js" >}}  
 {{< highlight js "" >}}
-
-'use strict';
-
-// Import required modules
-const groupdocs = require('@groupdocs/groupdocs.conversion');
-const path = require('path')
+import { Converter, License, PdfConvertOptions } from '@groupdocs/groupdocs.conversion';
 
 // Get the source, output, and license paths from the command line arguments
 const [sourcePath, outputPath, licensePath] = process.argv.slice(2);
 
 // Get the license path from the command line arguments
 if (licensePath) {
-  const license = new groupdocs.License()
-  license.setLicense(path.join(__dirname, licensePath));
+  const license = new License();
+  license.setLicense(licensePath);
 }
 
 // Create a new converter instance and load the source file
-const converter = new groupdocs.Converter(sourcePath);
+const converter = new Converter(sourcePath);
 
 // Set the convert options for PDF format
-const options = new groupdocs.PdfConvertOptions();
+const options = new PdfConvertOptions();
 
 // Convert the file and save to the output path
 converter.convert(outputPath, options);
-
-// Exit the process
-process.exit(0);
-
 {{< /highlight >}}
 {{< /tab >}}
 
@@ -90,6 +81,7 @@ process.exit(0);
 {
   "name": "GroupDocs.Conversion for Node.js via Java Example",
   "version": "1.0.0",
+  "type": "module",
   "private": true,
   "main": "convert-file.js",
   "license": "MIT",
@@ -101,7 +93,7 @@ process.exit(0);
     "node": ">=20"
   },
   "dependencies": {
-    "@groupdocs/groupdocs.conversion": "^25.11.0"
+    "@groupdocs/groupdocs.conversion": "^26.12.0"
   }
 }
 

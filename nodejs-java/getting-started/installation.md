@@ -61,17 +61,17 @@ Create a small script (e.g., `check.js`) and run it with Node.js:
 {{< tabs "check_installation" >}}
 
 {{< tab "check.js" >}}  
-{{< highlight javascript "" >}}
+{{< highlight js "" >}}
+import { Converter } from '@groupdocs/groupdocs.conversion';
 
 try {
-  const conversion = require('@groupdocs/groupdocs.conversion');
-  console.log('GroupDocs.Conversion loaded:', typeof conversion === 'object');
+  console.log('GroupDocs.Conversion loaded:', typeof Converter === 'function');
   console.log('Java bridge initialized successfully.');
+  process.exit(0);
 } catch (e) {
   console.error('Failed to load GroupDocs.Conversion:', e);
   process.exit(1);
 }
-
 {{< /highlight >}}
 {{< /tab >}}
 
@@ -86,10 +86,10 @@ node check.js
 
 ### Download from GroupDocs.Releases (offline)
 
-You can download a package archive from [GroupDocs.Releases](https://releases.groupdocs.com/conversion/nodejs-java/#direct-download) and add it to your app. After downloading the `.tar` file, install it locally:
+You can download a package archive from [GroupDocs.Releases](https://releases.groupdocs.com/conversion/nodejs-java/#direct-download) and add it to your app. After downloading the `.tgz` file, install it locally:
 
 ```bash
-npm install ./groupdocs-conversion-<version>.tar
+npm install ./groupdocs-groupdocs.conversion-<version>.tgz
 ```
 
 Alternatively, configure npm to use your corporate registry or proxy, then install using the standard command.

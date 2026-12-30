@@ -123,4 +123,4 @@ Any client above can run the server via Docker instead of `dnx` — storage is p
 }
 ```
 
-Version pinning: replace `GroupDocs.Conversion.Mcp` with `GroupDocs.Conversion.Mcp@26.9.0`, or `:latest` with `:26.9.0` — recommended for shared configs.
+Version pinning: replace `GroupDocs.Conversion.Mcp` with `GroupDocs.Conversion.Mcp@26.12.1`, or `:latest` with `:26.9.0` — recommended for shared configs.

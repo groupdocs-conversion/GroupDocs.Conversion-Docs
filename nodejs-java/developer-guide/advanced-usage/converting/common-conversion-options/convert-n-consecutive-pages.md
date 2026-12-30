@@ -8,7 +8,7 @@ keywords: Convert consecutive document pages, Convert pages, Convert document pa
 productName: GroupDocs.Conversion for Node.js via Java
 hideChildren: False
 ---
-[**GroupDocs.Conversion**](https://products.groupdocs.com/conversion/java) provides the feature to convert N consecutive pages. 
+[**GroupDocs.Conversion**](https://products.groupdocs.com/conversion/nodejs-java) provides the feature to convert N consecutive pages. 
 
 To convert consecutive pages, follow these steps:
 
@@ -21,8 +21,10 @@ To convert consecutive pages, follow these steps:
 The following code snippet shows how to convert 3 consecutive pages starting from second page of the source document:
 
 ```js
-const converter = new groupdocs.conversion.Converter('sample.docx')
-const convertOptions = new groupdocs.conversion.PdfConvertOptions()
+import { Converter, PdfConvertOptions } from '@groupdocs/groupdocs.conversion';
+
+const converter = new Converter('sample.docx')
+const convertOptions = new PdfConvertOptions()
 
 convertOptions.setPageNumber(2);
 convertOptions.setPagesCount(2);

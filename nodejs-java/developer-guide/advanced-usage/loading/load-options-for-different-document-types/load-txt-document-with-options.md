@@ -3,9 +3,9 @@ id: load-txt-document-with-options
 url: conversion/nodejs-java/load-txt-document-with-options
 title: Load TXT document with options
 weight: 8
-description: "Learn this article and check how to load and convert text files with advanced options using GroupDocs.Conversion for Java API."
+description: "Learn this article and check how to load and convert text files with advanced options using GroupDocs.Conversion for Node.js via Java API."
 keywords: Load and convert text file, Load and convert TXT
-productName: GroupDocs.Conversion for Java
+productName: GroupDocs.Conversion for Node.js via Java
 hideChildren: False
 ---
 GroupDocs.Conversion provides [TxtLoadOptions](#) to give you control over how the source text document will be processed. The following options could be set: 
@@ -20,14 +20,16 @@ GroupDocs.Conversion provides [TxtLoadOptions](#) to give you control over how 
 The following code snippet shows how to convert a TXT document and control the way the leading spaces are processed:
 
 ```js
-const loadOptions = new groupdocs.conversion.TxtLoadOptions()
-loadOptions.setLeadingSpacesOptions(groupdocs.conversion.TxtLeadingSpacesOptions.ConvertToIndent);
+import { Converter, PdfConvertOptions, TxtLeadingSpacesOptions, TxtLoadOptions } from '@groupdocs/groupdocs.conversion';
+
+const loadOptions = new TxtLoadOptions()
+loadOptions.setLeadingSpacesOptions(TxtLeadingSpacesOptions.ConvertToIndent);
 loadOptions.setDetectNumberingWithWhitespaces(true);
 
 const outputPath = "ConvertTxtByControllingLeadingSpacesBehavior.pdf"
 
-const converter = new groupdocs.conversion.Converter("sample.txt", loadOptions)
-const convertOptions = new groupdocs.conversion.PdfConvertOptions()
+const converter = new Converter("sample.txt", loadOptions)
+const convertOptions = new PdfConvertOptions()
 
 console.log(`Txt document converted successfully to ${outputPath} (by controlling leading spaces behavior)`)
 converter.convert(outputPath, convertOptions)
@@ -38,13 +40,15 @@ converter.convert(outputPath, convertOptions)
 The following code snippet shows how to convert a TXT document and the way the trailing spaces are processed:
 
 ```js
-const loadOptions = new groupdocs.conversion.TxtLoadOptions()
-loadOptions.setTrailingSpacesOptions(groupdocs.conversion.TxtTrailingSpacesOptions.Trim);
+import { Converter, PdfConvertOptions, TxtLoadOptions, TxtTrailingSpacesOptions } from '@groupdocs/groupdocs.conversion';
+
+const loadOptions = new TxtLoadOptions()
+loadOptions.setTrailingSpacesOptions(TxtTrailingSpacesOptions.Trim);
 
 const outputPath = "ConvertTxtByControllingTrailingSpacesBehavior.pdf"
 
-const converter = new groupdocs.conversion.Converter("sample.txt", loadOptions)
-const convertOptions = new groupdocs.conversion.PdfConvertOptions()
+const converter = new Converter("sample.txt", loadOptions)
+const convertOptions = new PdfConvertOptions()
 
 console.log(`Txt document converted successfully to ${outputPath} (by controlling trailing spaces behavior)`)
 converter.convert(outputPath, convertOptions)
@@ -55,13 +59,15 @@ converter.convert(outputPath, convertOptions)
 The following code snippet shows how to convert a TXT document and specify the encoding:
 
 ```js
-const loadOptions = new groupdocs.conversion.TxtLoadOptions()
+import { Converter, PdfConvertOptions, TxtLoadOptions } from '@groupdocs/groupdocs.conversion';
+
+const loadOptions = new TxtLoadOptions()
 loadOptions.setEncoding("Shift_JIS")
 
 const outputPath = "ConvertTxtBySpecifyingEncoding.pdf"
 
-const converter = new groupdocs.conversion.Converter("sample.txt", loadOptions)
-const convertOptions = new groupdocs.conversion.PdfConvertOptions()
+const converter = new Converter("sample.txt", loadOptions)
+const convertOptions = new PdfConvertOptions()
 
 console.log(`Txt document converted successfully to ${outputPath} (by specifying encoding)`)
 converter.convert(outputPath, convertOptions)

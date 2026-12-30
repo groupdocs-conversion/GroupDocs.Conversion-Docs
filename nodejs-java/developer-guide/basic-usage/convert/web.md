@@ -39,7 +39,7 @@ Common web file extensions and their associate file formats include HTML (HyperT
 
 ## Supported web file conversions
 
-{{< include file="/conversion/java/_includes/supported-conversions/web.md" type="page" >}}
+{{< include file="/conversion/nodejs-java/_includes/supported-conversions/web.md" type="page" >}}
 
 ## Convert from web formats
 
@@ -47,10 +47,12 @@ With [GroupDocs.Conversion](https://products.groupdocs.com/conversion/nodejs-jav
 For example, HTML to PDF conversion code snippet looks like this:
 
 ```js
+import { Converter, PdfConvertOptions } from '@groupdocs/groupdocs.conversion';
+
 // Load the source HTML file
-const converter = new groupdocs.conversion.Converter("sample.html");
+const converter = new Converter("sample.html");
 // Set the convert options for PDF format
-const options = new groupdocs.conversion.PdfConvertOptions();
+const options = new PdfConvertOptions();
 // Convert to PDF format
 converter.convert("converted.pdf", options);
 ```
@@ -64,13 +66,12 @@ Refer to the [API reference](https://reference.groupdocs.com/conversion/nodejs-j
 ### Convert to web formats
 
 On the other hand, converting your files to web formats is also quite simple and natural.
-The following code snippet shows how to convert a PDF document to HTML format in Java using [GroupDocs.Conversion](https://products.groupdocs.com/conversion/nodejs-java).
+The following code snippet shows how to convert a PDF document to HTML format using [GroupDocs.Conversion](https://products.groupdocs.com/conversion/nodejs-java).
 
 ```js
-// Load the source PDF file
-Converter converter = new groupdocs.conversion.Converter("sample.pdf");
-// Set the convert options for HTML format
-WebConvertOptions options = new groupdocs.conversion.WebConvertOptions();
-// Convert to HTML format
+import { Converter, WebConvertOptions } from '@groupdocs/groupdocs.conversion';
+
+const converter = new Converter("sample.pdf");
+const options = new WebConvertOptions();
 converter.convert("converted.html", options);
 ```

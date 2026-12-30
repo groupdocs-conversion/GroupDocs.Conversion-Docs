@@ -14,7 +14,7 @@ Font files contain information about font tables, glyphs, and script outlines th
 
 ## Supported font file conversions
 
-{{< include file="/conversion/java/_includes/supported-conversions/font.md" type="page" >}}
+{{< include file="/conversion/nodejs-java/_includes/supported-conversions/font.md" type="page" >}}
 
 ## Convert to another font format
 
@@ -22,11 +22,13 @@ With [GroupDocs.Conversion](https://products.groupdocs.com/conversion/nodejs-jav
 For example, CFF to TTF conversion code snippet looks like this:
 
 ```js
+import { Converter, FontConvertOptions, FontFileType } from '@groupdocs/groupdocs.conversion';
+
 // Load the source font file
-const converter = new groupdocs.conversion.Converter("Lato-Regular.cff");
+const converter = new Converter("Lato-Regular.cff");
 // Set the convert options
-const options = new groupdocs.conversion.FontConvertOptions();
-options.setFormat(groupdocs.conversion.FontFileType.Ttf);
+const options = new FontConvertOptions();
+options.setFormat(FontFileType.Ttf);
 // Convert to TTF format
 converter.convert("Lato-Regular.ttf", options);
 ```

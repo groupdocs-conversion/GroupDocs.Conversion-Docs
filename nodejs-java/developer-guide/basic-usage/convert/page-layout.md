@@ -34,7 +34,7 @@ Page layout languages are used in desktop and electronic publishing. The main fo
 
 ## Supported page layout conversions
 
-{{< include file="/conversion/java/_includes/supported-conversions/page-description-language.md" type="page" >}}
+{{< include file="/conversion/nodejs-java/_includes/supported-conversions/page-description-language.md" type="page" >}}
 
 ## Convert from page layout formats
 
@@ -42,10 +42,12 @@ With [GroupDocs.Conversion](https://products.groupdocs.com/conversion/nodejs-jav
 For example, TEX to PDF conversion code snippet looks like this:
 
 ```js
+import { Converter, PdfConvertOptions } from '@groupdocs/groupdocs.conversion';
+
 // Load the source TEX file
-const converter = new groupdocs.conversion.Converter("sample.tex");
+const converter = new Converter("sample.tex");
 // Set the convert options for PDF format
-const options = new groupdocs.conversion.PdfConvertOptions();
+const options = new PdfConvertOptions();
 // Convert to PDF format
 converter.convert("converted.pdf", options);
 ```
@@ -59,14 +61,16 @@ Refer to the [API reference](https://reference.groupdocs.com/conversion/nodejs-j
 ### Convert to page layout formats
 
 On the other hand, converting your files to page layout format is also quite simple and natural.
-The following code snippet shows how to convert a DOCX document to TEX format in Java using [GroupDocs.Conversion](https://products.groupdocs.com/conversion/nodejs-java).
+The following code snippet shows how to convert a DOCX document to TEX format using [GroupDocs.Conversion](https://products.groupdocs.com/conversion/nodejs-java).
 
 ```js
+import { Converter, PdfConvertOptions, PdfFileType } from '@groupdocs/groupdocs.conversion';
+
 // Load the source DOCX file
-const converter = new groupdocs.conversion.Converter("sample.docx");
+const converter = new Converter("sample.docx");
 // Set the convert options for TEX format
-const options = new groupdocs.conversion.PdfConvertOptions();
-options.setFormat(groupdocs.conversion.PdfFileType.Tex);
+const options = new PdfConvertOptions();
+options.setFormat(PdfFileType.Tex);
 // Convert to TEX format
 converter.convert("converted.tex", options);
 ```

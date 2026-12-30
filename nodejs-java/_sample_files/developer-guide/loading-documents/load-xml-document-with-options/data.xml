@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<orders>
+  <order id="SO-48213"><client>Westfield Archive Co</client><packs>12</packs></order>
+  <order id="SO-48214"><client>Harbour Courts</client><packs>4</packs></order>
+</orders>

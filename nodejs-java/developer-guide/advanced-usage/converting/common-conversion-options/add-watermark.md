@@ -35,15 +35,17 @@ To add a watermark, follow these steps:
 The following code snippet shows how to apply a watermark to the output document:
 
 ```js
-const converter = new groupdocs.conversion.Converter('sample.docx')
+import { Converter, PdfConvertOptions, WatermarkTextOptions } from '@groupdocs/groupdocs.conversion';
 
-const watermark = new groupdocs.conversion.WatermarkTextOptions("Sample watermark")
+const converter = new Converter('sample.docx')
+
+const watermark = new WatermarkTextOptions("Sample watermark")
 watermark.setColor("red")
 watermark.setWidth(100)
 watermark.setHeight(100)
 watermark.setBackground(true)
 
-const convertOptions = new groupdocs.conversion.PdfConvertOptions()
+const convertOptions = new PdfConvertOptions()
 convertOptions.setWatermark(watermark)
 
 converter.convert('converted.pdf', convertOptions)

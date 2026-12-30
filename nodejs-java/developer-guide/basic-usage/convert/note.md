@@ -36,17 +36,19 @@ Common OneNote file extensions and their associated file formats is .ONE.
 
 ## Supported note-taking file conversions
 
-{{< include file="/conversion/java/_includes/supported-conversions/note.md" type="page" >}}
+{{< include file="/conversion/nodejs-java/_includes/supported-conversions/note.md" type="page" >}}
 
 ## Convert from note-taking formats
 
 With [GroupDocs.Conversion](https://products.groupdocs.com/conversion/nodejs-java) you can easily convert your OneNote document into another file format. For example, OneNote to PDF conversion code snippet looks like this:
 
 ```js
+import { Converter, PdfConvertOptions } from '@groupdocs/groupdocs.conversion';
+
 // Load the source OneNote file
-const converter = new groupdocs.conversion.Converter("sample.one");
+const converter = new Converter("sample.one");
 // Set the convert options for PDF format
-const options = new groupdocs.conversion.PdfConvertOptions();
+const options = new PdfConvertOptions();
 // Convert to PDF format
 converter.convert("converted.pdf", options);
 ```

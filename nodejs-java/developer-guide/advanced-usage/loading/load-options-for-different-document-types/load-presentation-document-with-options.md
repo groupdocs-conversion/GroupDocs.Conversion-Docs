@@ -3,9 +3,9 @@ id: load-presentation-document-with-options
 url: conversion/nodejs-java/load-presentation-document-with-options
 title: Load Presentation document with options
 weight: 6
-description: "Learn this article and check how to load and convert Microsoft PowerPoint documents with advanced options using GroupDocs.Conversion for Java API."
+description: "Learn this article and check how to load and convert Microsoft PowerPoint documents with advanced options using GroupDocs.Conversion for Node.js via Java API."
 keywords: Load document, Load and convert PowerPoint document, Load and convert PPTX presentation, Load and convert PPT
-productName: GroupDocs.Conversion for Java
+productName: GroupDocs.Conversion for Node.js via Java
 hideChildren: False
 ---
 GroupDocs.Conversion provides [PresentationLoadOptions](#) to give you control over how the source presentation document will be processed. The following options could be set:
@@ -22,13 +22,15 @@ GroupDocs.Conversion provides [PresentationLoadOptions](#) to give you control 
 The following code snippet shows how to convert a presentation and hide comments:
 
 ```js
-const loadOptions = new groupdocs.conversion.PresentationLoadOptions()
+import { Converter, PdfConvertOptions, PresentationLoadOptions } from '@groupdocs/groupdocs.conversion';
+
+const loadOptions = new PresentationLoadOptions()
 loadOptions.setHideComments(true)
 
 const outputPath = "ConvertPresentationByHidingComments.pdf"
 
-const converter = new groupdocs.conversion.Converter("sample.pptx", loadOptions)
-const convertOptions = new groupdocs.conversion.PdfConvertOptions()
+const converter = new Converter("sample.pptx", loadOptions)
+const convertOptions = new PdfConvertOptions()
 
 console.log(`Pdf document converted successfully to ${outputPath} (by hiding comments)`)
 converter.convert(outputPath, convertOptions)
@@ -39,20 +41,21 @@ converter.convert(outputPath, convertOptions)
 The following code snippet shows how to convert a presentation and specify font substitutions for missing fonts:
 
 ```js
-const java = require('java') 
+import java from 'java';
+import { Converter, FontSubstitute, PdfConvertOptions, PresentationLoadOptions } from '@groupdocs/groupdocs.conversion'; 
 
 const outputPath = "ConvertPresentationBySpecifyingFontSubstitution.pdf";
 
 const fontSubstitutes = java.newInstanceSync("java.util.ArrayList");
-fontSubstitutes.add(groupdocs.conversion.FontSubstitute.create("Tahoma", "Arial"));
-fontSubstitutes.add(groupdocs.conversion.FontSubstitute.create("Times New Roman", "Arial"));
+fontSubstitutes.add(FontSubstitute.create("Tahoma", "Arial"));
+fontSubstitutes.add(FontSubstitute.create("Times New Roman", "Arial"));
 
-const loadOptions = new groupdocs.conversion.PresentationLoadOptions()
+const loadOptions = new PresentationLoadOptions()
 loadOptions.setDefaultFont("Helvetica.ttf");
 loadOptions.setFontSubstitutes(fontSubstitutes);
 
-const converter = new groupdocs.conversion.Converter("sample.pptx", loadOptions);
-const convertOptions = new groupdocs.conversion.PdfConvertOptions();
+const converter = new Converter("sample.pptx", loadOptions);
+const convertOptions = new PdfConvertOptions();
 
 console.log(`Pdf document converted successfully to ${outputPath} (by specifying font subs)`);
 converter.convert(outputPath, convertOptions);
@@ -63,13 +66,15 @@ converter.convert(outputPath, convertOptions);
 The following code snippet shows how to convert a presentation including the hidden slides:
 
 ```js
-const loadOptions = new groupdocs.conversion.PresentationLoadOptions()
+import { Converter, PdfConvertOptions, PresentationLoadOptions } from '@groupdocs/groupdocs.conversion';
+
+const loadOptions = new PresentationLoadOptions()
 loadOptions.setShowHiddenSlides(true)
 
 const outputPath = "ConvertPresentationWithHiddenSlidesIncluded.pdf"
 
-const converter = new groupdocs.conversion.Converter("sample.pptx", loadOptions)
-const convertOptions = new groupdocs.conversion.PdfConvertOptions()
+const converter = new Converter("sample.pptx", loadOptions)
+const convertOptions = new PdfConvertOptions()
 
 console.log(`Pdf document converted successfully to ${outputPath} (with hidden slides included)`)
 converter.convert(outputPath, convertOptions)

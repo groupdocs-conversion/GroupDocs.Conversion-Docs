@@ -15,7 +15,7 @@ Everything needed to **install and run** the GroupDocs.Conversion MCP server on 
 
 | The .NET build at a glance | |
 |---|---|
-| Package | [`GroupDocs.Conversion.Mcp`](https://www.nuget.org/packages/GroupDocs.Conversion.Mcp) (current **26.9.0**) |
+| Package | [`GroupDocs.Conversion.Mcp`](https://www.nuget.org/packages/GroupDocs.Conversion.Mcp) (current **26.12.1**) |
 | One-command run | `dnx GroupDocs.Conversion.Mcp --yes` |
 | Container images | `ghcr.io/groupdocs-conversion/conversion-net-mcp` · `groupdocs/conversion-net-mcp` |
 | Prerequisites | [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) for the NuGet channel, or Docker |
