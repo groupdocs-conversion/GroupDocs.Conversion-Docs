@@ -159,6 +159,9 @@ using (Converter converter = new Converter("table.xlsx"))
     Console.WriteLine("Worksheets Count : {0}", docInfo.WorksheetsCount);
 }
 ```
+
+Since version 26.12, `PagesCount` of a spreadsheet is the number of worksheets a conversion processes: the visible worksheets, or the ones your `SpreadsheetLoadOptions` select with `Sheets`, `SheetIndexes` or `ShowHiddenSheets`. It is not the number of printed pages: a worksheet that prints on several pages counts once. `WorksheetsCount` counts every worksheet in the workbook.
+
 ### CAD drawings
 
 ```csharp

@@ -16,7 +16,7 @@ The GroupDocs.Conversion MCP server runs **anywhere Docker runs**, or on any OS 
 | | Docker channel (recommended) | NuGet channel (`dnx`) |
 |---|---|---|
 | Runtime | Docker Desktop / docker engine | .NET 10 SDK (includes `dnx`) |
-| Native graphics deps | bundled in the image | Windows: built-in GDI+ · Linux: `libgdiplus`, `libfontconfig1`, MS core fonts · macOS: `mono-libgdiplus` |
+| Native graphics deps | bundled in the image | Windows: built-in GDI+ · Linux: `libfontconfig1`, MS core fonts · macOS: `mono-libgdiplus` |
 | Architectures | linux/amd64 + linux/arm64 (Apple Silicon native) | any .NET 10 platform |
 | Installer scripts | PowerShell 5.1 (Windows built-in) or PowerShell 7 (`pwsh`, macOS/Linux) | same |
 | Disk | image ~download once per version | package cached by `dnx`/NuGet |
