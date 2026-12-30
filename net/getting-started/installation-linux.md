@@ -19,7 +19,7 @@ Ensure the following tools and packages are installed:
 
 - .NET 6.0 SDK or later: [Install .NET on Linux](https://learn.microsoft.com/en-us/dotnet/core/install/linux)
 - A Linux distribution such as Ubuntu, Debian, CentOS/RHEL, or Alpine
-- `libgdiplus`, `fontconfig`, and TrueType fonts
+- `fontconfig` and TrueType fonts
 
 ## Installing Dependencies
 
@@ -35,10 +35,16 @@ sudo apt update
 Install the required packages:
 
 ```bash
-sudo apt install -y libgdiplus fontconfig ttf-mscorefonts-installer
+sudo apt install -y fontconfig ttf-mscorefonts-installer
 ```
 
-> `ttf-mscorefonts-installer` is in the multiverse repository and downloads Microsoft fonts.
+> `ttf-mscorefonts-installer` downloads Microsoft fonts and asks you to accept their license agreement. It is in the `multiverse` repository on Ubuntu and in `contrib` on Debian, where you add `contrib` to the components of your APT sources instead of running `add-apt-repository multiverse`.
+
+In a container or a script, accept the license agreement before the installation:
+
+```bash
+echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | sudo debconf-set-selections
+```
 
 ### CentOS / RHEL
 
@@ -46,7 +52,7 @@ Enable EPEL repository and install required packages:
 
 ```bash
 sudo yum install -y epel-release
-sudo yum install -y libgdiplus fontconfig cabextract
+sudo yum install -y fontconfig cabextract
 ```
 
 To install Microsoft TrueType fonts:
@@ -60,13 +66,19 @@ sudo yum install -y msttcore-fonts-installer-2.6-1.noarch.rpm
 
 ### Alpine Linux
 
-Install minimal dependencies using `apk`:
+Install the dependencies and the Microsoft fonts using `apk`:
 
 ```bash
-apk add --no-cache libgdiplus fontconfig ttf-dejavu
+apk add --no-cache icu-libs fontconfig gcompat libstdc++ msttcorefonts-installer
+update-ms-fonts && fc-cache -f
+export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=false
 ```
 
-> `ttf-dejavu` provides good font compatibility in Alpine.
+> `icu-libs` and the environment variable turn on the culture support that conversions need; the Alpine .NET images turn it off. `gcompat` and `libstdc++` are needed to convert presentations.
+
+### XBRL and iXBRL to spreadsheet
+
+Only the conversion of XBRL and iXBRL documents to spreadsheet formats needs `libgdiplus`. Install it with the package manager of your distribution, for example `sudo apt install -y libgdiplus`, and add the [System.Drawing.Common](https://www.nuget.org/packages/System.Drawing.Common/4.7.3) 4.7.3 package to your project.
 
 ## Install GroupDocs.Conversion using .NET CLI
 
@@ -87,8 +99,9 @@ dotnet run
 
 ## Troubleshooting
 
-- If you encounter `System.DllNotFoundException`, check if `libgdiplus` is installed.
-- If fonts are missing or rendered incorrectly, verify fonts are present and accessible.
+- If a presentation fails to convert because `libaspose.slides.drawing.capi` cannot be loaded, install `fontconfig`; on Alpine, install `gcompat` and `libstdc++` too.
+- If an XBRL or iXBRL document fails to convert because `System.Drawing.Common` or `libgdiplus` is missing, see [XBRL and iXBRL to spreadsheet](#xbrl-and-ixbrl-to-spreadsheet).
+- If a conversion fails with `Cannot find any fonts installed on the system`, or fonts are rendered incorrectly, verify fonts are present and accessible.
 
 ---
 

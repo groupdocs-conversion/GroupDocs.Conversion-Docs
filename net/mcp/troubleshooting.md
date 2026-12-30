@@ -4,8 +4,8 @@ url: conversion/net/mcp/troubleshooting
 title: Troubleshooting (.NET)
 linkTitle: Troubleshooting
 weight: 9
-description: "Fixes for problems specific to the .NET build of the GroupDocs.Conversion MCP server — dnx not found, missing libgdiplus on Linux and macOS, cold NuGet cache on first launch, and Docker daemon errors."
-keywords: dnx command not found, libgdiplus not found error, .NET 10 SDK MCP server, MCP server first launch timeout, docker daemon not reachable
+description: "Fixes for problems specific to the .NET build of the GroupDocs.Conversion MCP server — dnx not found, missing native libraries and fonts on Linux and macOS, cold NuGet cache on first launch, and Docker daemon errors."
+keywords: dnx command not found, No font was found error, .NET 10 SDK MCP server, MCP server first launch timeout, docker daemon not reachable
 productName: GroupDocs.Conversion MCP Server for .NET
 toc: True
 ---
@@ -25,14 +25,14 @@ Check with `dotnet --version` (expect 10.x) and `dnx --help`.
 Your AI client has its own `PATH`, which may differ from your terminal's — a GUI client launched from the desktop often does not see a `PATH` set in your shell profile. If `dnx` works in the terminal but the client reports it missing, that mismatch is the reason; use an absolute command path in the client entry, or launch the client from a terminal.
 {{< /alert >}}
 
-## `DllNotFoundException: libgdiplus`
+## Missing native libraries or fonts
 
-On Linux and macOS in the NuGet channel, the engine needs native graphics libraries that are not installed by default:
+On Linux and macOS in the NuGet channel, the server needs native libraries and fonts that may not be installed by default. On Linux, tool responses then contain `No font was found` or `Install the native library it needs on the machine`. Install them:
 
 ```bash
 # Linux (Debian/Ubuntu)
 sudo apt-get install -y --no-install-recommends \
-  libgdiplus libfontconfig1 ttf-mscorefonts-installer
+  libfontconfig1 ttf-mscorefonts-installer
 # macOS
 brew install mono-libgdiplus
 ```

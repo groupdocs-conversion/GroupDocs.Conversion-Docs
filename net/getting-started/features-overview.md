@@ -33,6 +33,7 @@ There are lots of modifications that are possible during the file conversion pro
 - show/hide document [comments]({{< ref "conversion/net/developer-guide/advanced-usage/loading/load-options-for-different-document-types/load-wordprocessing-document-with-options.md" >}}) and [annotations]({{< ref "conversion/net/developer-guide/advanced-usage/loading/load-options-for-different-document-types/load-pdf-document-with-options.md" >}});
 - [show/hide markup and track changes]({{< ref "conversion/net/developer-guide/advanced-usage/loading/load-options-for-different-document-types/load-wordprocessing-document-with-options.md" >}}) for Word documents;
 - [show hidden sheets]({{< ref "conversion/net/developer-guide/advanced-usage/loading/load-options-for-different-document-types/load-spreadsheet-document-with-options.md" >}}) when converting Excel files or not;
+- set the [date range and the timescale of the Gantt chart]({{< ref "conversion/net/developer-guide/advanced-usage/loading/load-options-for-different-document-types/load-project-management-document-with-options.md" >}}) for project files;
 - set the [text file encoding]({{< ref "conversion/net/developer-guide/advanced-usage/loading/load-options-for-different-document-types/load-txt-document-with-options.md" >}}) and many more;
 
 ### Obtain all supported conversion formats list

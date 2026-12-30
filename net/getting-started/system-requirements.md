@@ -27,6 +27,8 @@ GroupDocs.Conversion for .NET can be used on any operating system where the .NET
 *   Microsoft Windows 10 (x64, x86, Arm64)
 *   Microsoft Windows 11 (x64, Arm64)
 
+On Windows Arm64, target a `-windows` framework, such as `net8.0-windows`, so that NuGet restores the runtime package built for it.
+
 ### Linux
 
 *   Ubuntu 18.04 and later
@@ -35,9 +37,11 @@ GroupDocs.Conversion for .NET can be used on any operating system where the .NET
 *   Fedora 33 and later
 *   Alpine 3.13 and later
 
+Linux needs `fontconfig` and the fonts your documents use. See [Linux installation]({{< ref "conversion/net/getting-started/installation-linux.md" >}}). On Linux Arm64, converting presentations requires glibc 2.38 or later, such as Ubuntu 24.04; Debian 12 has an older version. On Alpine, converting presentations also requires the `gcompat` and `libstdc++` packages.
+
 ### macOS
 
-*   macOS 10.15 (Catalina) and later (x64, Arm64)
+*   macOS 12 (Monterey) and later (x64, Arm64)
 
 
 

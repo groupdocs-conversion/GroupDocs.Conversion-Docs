@@ -29,3 +29,9 @@ using (Converter converter = new Converter("sample.docx"))
     converter.Convert("converted.pdf", options);
 }
 ```
+
+## How pages are counted
+
+* **Spreadsheets:** a page is a worksheet. Page 2 is the second worksheet the conversion processes, however many printed pages the first one takes. Hidden worksheets are not counted unless `SpreadsheetLoadOptions.ShowHiddenSheets` is set.
+* **Pages the document does not have:** when the list names a page past the last one, the conversion fails with `InvalidConvertOptionsException`, for example "Page 50 was requested but the document has 4 pages."
+* **Order:** a single output file keeps the pages in document order, whatever the order of the list.
